@@ -1,4 +1,5 @@
-/* Pruebas unitarias en PC de wav, catalog, resampler, mailbox y player. */
+/* Pruebas unitarias en PC de wav, catalog, resampler, mailbox, player, texto y la
+ * composicion de la pantalla OLED del Nios V. */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -7,9 +8,12 @@
 
 #include "audio_proc_regs.h"
 #include "catalog.h"
+#include "fuente.h"
 #include "mailbox.h"
 #include "player.h"
 #include "resampler.h"
+#include "texto.h"
+#include "ui.h"
 #include "wav.h"
 
 static int g_checks, g_fails;
@@ -482,6 +486,90 @@ static void test_player(void)
     player_close(&pl);
 }
 
+/* ------------------------------------------------------------ texto */
+static void test_texto(void)
+{
+    char out[64];
+
+    texto_ascii(out, "Canci\xC3\xB3n del a\xC3\xB1o", sizeof(out));
+    CHECK(strcmp(out, "Cancion del ano") == 0);
+    texto_ascii(out, "Canci\xF3n Latin-1 \xD1", sizeof(out));
+    CHECK(strcmp(out, "Cancion Latin-1 N") == 0);
+    texto_ascii(out, "\xC3\x81lbum \xC3\x9C\xC3\xB1", sizeof(out));
+    CHECK(strcmp(out, "Album Un") == 0);
+    texto_ascii(out, "\xE2\x80\x9CHola\xE2\x80\x9D \xE2\x80\x93 \xC2\xBFqu\xC3\xA9?", sizeof(out));
+    CHECK(strcmp(out, "\"Hola\" - ?que?") == 0);
+    texto_ascii(out, "Nota \xF0\x9F\x8E\xB5 fin", sizeof(out));
+    CHECK(strcmp(out, "Nota ? fin") == 0);
+    texto_ascii(out, "a\tb\nc", sizeof(out));
+    CHECK(strcmp(out, "a b c") == 0);
+    texto_ascii(out, "Canci\xC3\xB3n", 5);
+    CHECK(strcmp(out, "Canc") == 0);
+    texto_ascii(out, "fin \xC3", sizeof(out));
+    CHECK(strcmp(out, "fin A") == 0);
+}
+
+/* ------------------------------------------------------------ pantalla OLED */
+static int glyph_at(const uint8_t *page, uint32_t col, char c, int inverted)
+{
+    const uint8_t *g = fuente_ascii[(unsigned char)c - 0x20u];
+    uint32_t i;
+
+    for (i = 0; i < FUENTE_ANCHO; i++)
+        if (page[col * 6u + i] != (uint8_t)(inverted ? ~g[i] : g[i]))
+            return 0;
+    return 1;
+}
+
+static void test_ui(void)
+{
+    static uint8_t fb[UI_PAGES][UI_WIDTH];
+    ui_view_t v;
+    uint32_t x, lit;
+
+    CHECK(ui_scroll_offset(21, 50) == 0);
+    CHECK(ui_scroll_offset(30, 5) == 0);
+    CHECK(ui_scroll_offset(30, 7) == 1);
+    CHECK(ui_scroll_offset(30, 6 + 33) == 33);
+    CHECK(ui_scroll_offset(30, 40) == 0);
+
+    memset(&v, 0, sizeof(v));
+    v.hps = UI_HPS_LISTO;
+    v.state = MBX_ST_PLAYING;
+    v.track = 11;
+    v.total = 12;
+    v.elapsed_s = 83;
+    v.duration_s = 225;
+    v.sample_rate = 44100;
+    v.filter = 3;
+    v.volume_pct = 75;
+    v.title = "Un titulo muy largo que no cabe en la linea";
+    v.artist = "Artista";
+    v.album = "Album";
+    ui_render(fb, &v);
+    CHECK(glyph_at(fb[0], 19, '1', 1) && glyph_at(fb[0], 20, '2', 1));   /* "12/12" alineado a la derecha */
+    CHECK(glyph_at(fb[0], 2, 'R', 1));                                    /* estado en el encabezado invertido */
+    CHECK(glyph_at(fb[1], 0, 'U', 0) && glyph_at(fb[1], 20, 'q', 0));     /* titulo cortado en 21 caracteres */
+    CHECK(glyph_at(fb[4], 0, '1', 0) && glyph_at(fb[4], 20, 'z', 0));     /* "1:23 / 3:45" y "44.1kHz" */
+    CHECK(glyph_at(fb[7], 0, 'P', 0) && glyph_at(fb[7], 20, 'z', 0));     /* "Pasa-banda 300-3400Hz" */
+    for (x = 0, lit = 0; x < UI_WIDTH; x++)
+        lit += fb[5][x] == 0x3E;
+    CHECK(lit >= 46 && lit <= 50);                                        /* barra al 37 % */
+
+    v.scroll = 7;
+    ui_render(fb, &v);
+    CHECK(glyph_at(fb[1], 0, 'n', 0));                                   /* desplazado un caracter */
+
+    v.total = 0;
+    ui_render(fb, &v);
+    CHECK(glyph_at(fb[2], 1, 'S', 0) && fb[1][0] == 0);                  /* sin canciones */
+
+    v.hps = UI_HPS_ESPERA;
+    v.espera_ds = 47;
+    ui_render(fb, &v);
+    CHECK(glyph_at(fb[0], 0, 'R', 1) && glyph_at(fb[6], 8, '4', 0));      /* "4.7 s" */
+}
+
 int main(void)
 {
     char cmd[128];
@@ -496,6 +584,8 @@ int main(void)
     test_resampler();
     test_mailbox();
     test_player();
+    test_texto();
+    test_ui();
     snprintf(cmd, sizeof(cmd), "rm -rf %s", g_dir);
     if (system(cmd) != 0)
         fprintf(stderr, "no se pudo borrar %s\n", g_dir);

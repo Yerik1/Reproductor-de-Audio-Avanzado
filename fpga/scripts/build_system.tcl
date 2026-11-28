@@ -1,4 +1,4 @@
-# Sistema Platform Designer del reproductor: Nios V/m, HPS, audio_proc, audio, ADC y buzon.
+# Sistema Platform Designer del reproductor: Nios V/m, HPS, audio_proc, audio, ADC, buzon y pantalla OLED.
 # Parametros de los IP de University Program y del HPS tomados de los scripts de FPGAcademy
 # para la DE1-SoC (Design_Examples/Computer_Systems: common.tcl y gen_arm_niosii_computer_system.tcl).
 # Uso (desde fpga/quartus): qsys-script --script=../scripts/build_system.tcl --search-path="../ip/**/*,$"
@@ -153,6 +153,16 @@ clock_and_reset key_pio clk reset
 set_interface_property key EXPORT_OF key_pio.external_connection
 connect_agent cpu.data_manager key_pio.s1 0xFF200050
 connect_irq   cpu.platform_irq_rx key_pio.irq 2
+
+# ---------------------------------------------------------------- pantalla OLED SSD1306 por I2C
+# PIO bidireccional en colector abierto: bit 0 = SDA, bit 1 = SCL (GPIO_0[0] y GPIO_0[1]).
+add_instance oled_pio altera_avalon_pio
+set_instance_parameter_value oled_pio width      2
+set_instance_parameter_value oled_pio direction  Bidir
+set_instance_parameter_value oled_pio resetValue 0.0
+clock_and_reset oled_pio clk reset
+set_interface_property oled EXPORT_OF oled_pio.external_connection
+connect_agent cpu.data_manager oled_pio.s1 0xFF200060
 
 # ---------------------------------------------------------------- audio: PLL, Audio Core y configuracion
 add_instance audio_pll altera_up_avalon_audio_pll

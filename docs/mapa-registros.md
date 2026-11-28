@@ -1,6 +1,6 @@
 # Mapa de memoria y contrato HW/SW
 
-**Issue:** ARC-03 · **Estado:** registros de `audio_proc` verificados en simulación y en la placa desde el HPS y el Nios V; mapa generado por [`fpga/scripts/build_system.tcl`](../fpga/scripts/build_system.tcl).
+**Issue:** ARC-03, UI-02 · **Estado:** registros de `audio_proc` verificados en simulación y en la placa desde el HPS y el Nios V; mapa generado por [`fpga/scripts/build_system.tcl`](../fpga/scripts/build_system.tcl).
 
 ## Mapa de memoria
 
@@ -18,7 +18,7 @@ Las direcciones son las mismas para el Nios V y para el HPS: el puente LW del HP
 | `audio` | `0xFF203040` | 16 B | Nios V, `audio_proc_0.m0` | — | Audio Core: `CONTROL`, `FIFOSPACE`, `LEFTDATA`, `RIGHTDATA` |
 | `adc` | `0xFF204000` | 32 B | Nios V | — | ADC de 8 canales; potenciómetro en CH0 |
 | `mailbox` | `0xFF210000` | 4 KB | Nios V, HPS | — | Buzón: comandos y estado del reproductor ([`sw/src/mailbox.h`](../sw/src/mailbox.h)) |
-| Pantalla externa | por definir (etapa 3) | — | Nios V | — | UI-02 |
+| `oled_pio` | `0xFF200060` | 16 B | Nios V | — | I2C de la pantalla OLED en colector abierto: bit 0 SDA (`GPIO_0[0]`), bit 1 SCL (`GPIO_0[1]`) |
 
 ## Registros de `audio_proc`
 
@@ -95,3 +95,19 @@ Accesos de 32 bits. Encabezado C: [`sw/src/audio_proc_regs.h`](../sw/src/audio_p
 3. Un par iniciado siempre se completa, aunque llegue `FLUSH`, para no desalinear los canales.
 
 El Nios V también puede escribir directamente en el Audio Core; el programa de prueba lo usa para aislar fallas del codec de las de `audio_proc`.
+
+## PIO de la pantalla OLED
+
+PIO bidireccional de 2 bits. El registro de datos se deja en 0 y cada línea se controla con su bit de dirección: 1 la lleva a bajo y 0 la libera para que la resistencia de pull-up del módulo la suba, como exige I2C. La lectura del registro de datos devuelve el nivel real de las líneas, que se usa para el ACK.
+
+| Offset | Registro | Uso |
+|---|---|---|
+| `0x0` | `DATA` | Escritura: siempre 0. Lectura: nivel de SDA (bit 0) y SCL (bit 1) |
+| `0x4` | `DIRECTION` | Bit en 1: línea en bajo; bit en 0: línea liberada |
+
+| Señal | Pin del header GPIO 0 | Pin de la FPGA | Módulo OLED |
+|---|---|---|---|
+| SDA | 1 | `PIN_AC18` | SDA |
+| SCL | 2 | `PIN_Y17` | SCL |
+| 3,3 V | 29 | — | VCC |
+| GND | 30 | — | GND |

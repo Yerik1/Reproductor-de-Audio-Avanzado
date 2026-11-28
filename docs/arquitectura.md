@@ -17,14 +17,14 @@ flowchart LR
         CFG["Audio and Video Config"]
         KEY["PIO KEY<br/>edge capture + IRQ"]
         ADC["ADC Controller"]
-        DISP["Pantalla externa"]
+        PIO["PIO bidireccional<br/>I2C en colector abierto"]
     end
     APP -- "puente LW: muestras" --> AP
     APP <-- "puente LW" --> MB <--> NV
     KEY -- "IRQ" --> NV
     NV --> ADC
     NV -- "volumen" --> AP
-    NV --> DISP
+    NV --> PIO --> DISP[["Pantalla OLED<br/>SSD1306 128x64"]]
     AP -- "maestro Avalon-MM" --> AC --> OUT(("LINE OUT"))
     CFG -.-> AC
     SW[["SW1..SW0"]] --> AP
@@ -42,7 +42,7 @@ flowchart LR
 | Envío de muestras a `audio_proc` | HPS | El HPS ya tiene el archivo abierto; una escritura de 32 bits por muestra estéreo por el puente LW. |
 | Botones | PIO con IRQ + ISR en Nios V | Obligatorio por interrupciones. En bare metal la ISR se registra con `alt_ic_isr_register`, la única función HAL permitida, sin depender del kernel de la imagen Linux. |
 | Volumen | Nios V lee el ADC; multiplicador en `audio_proc` | El escalamiento y la saturación quedan en el mismo datapath del filtro. |
-| Pantalla externa | Nios V | Recibe los metadatos por el buzón y no compite con el envío de muestras del HPS. |
+| Pantalla externa | OLED SSD1306 por I2C, manejada por el Nios V con un PIO de 2 bits | Recibe los metadatos por el buzón y no compite con el envío de muestras del HPS. El I2C por software solo necesita un PIO bidireccional y la imagen ocupa 1 KB en la RAM del Nios V; un monitor VGA requería un buffer de video en la FPGA, que ya usa el 72 % de sus bloques de RAM. |
 | FIFO de muestras | `audio_proc` | 4096 muestras = 85 ms a 48 kHz; absorbe la variación de planificación de Linux. |
 | Tres filtros FIR | `audio_proc` | Al menos uno debe ser HDL propio; un motor MAC secuencial con tres bancos de coeficientes implementa los tres con 2 multiplicadores. |
 | Selección de filtro | `audio_proc` lee SW1..SW0 | El cambio aplica en la siguiente muestra. |
@@ -63,7 +63,7 @@ Se usa un Nios V/m como plano de control en bare metal. Motivos:
 |---|---|---|
 | 1 | Nios V/m, `audio_proc`, Audio Core, configuración del codec, PIO de botones, ADC | Programa `bringup`: tono por LINE OUT, filtros con switches, IRQ de botones, volumen con potenciómetro, tiempo en HEX |
 | 2 | HPS con puente LW y buzón | HPS lee `ID` de `audio_proc` y reproduce un WAV de la SD |
-| 3 | Pantalla externa | Metadatos, pista N/total, estado y filtro |
+| 3 | Pantalla OLED | Metadatos, pista N/total, estado, tiempo, filtro y volumen en la OLED |
 
 ## Alternativas para el filtro DSP
 

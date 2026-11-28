@@ -1,5 +1,6 @@
 /* Reproductor del HPS (plano de datos): carga el catalogo de la SD, atiende los comandos
- * del buzon y alimenta audio_proc a traves del puente LW. */
+ * del buzon y alimenta audio_proc a traves del puente LW. Los metadatos se publican en ASCII
+ * para la pantalla del Nios V. */
 #include <fcntl.h>
 #include <signal.h>
 #include <stdio.h>
@@ -14,6 +15,7 @@
 #include "hps_map.h"
 #include "mailbox.h"
 #include "player.h"
+#include "texto.h"
 
 #define POLL_NS 2000000L
 
@@ -46,6 +48,17 @@ static void hw_write(void *c, const uint32_t *w, uint32_t n)
     (void)c;
     while (n--)
         AP(AP_REG_DATA) = *w++;
+}
+
+/* Publica el estado con los textos convertidos a ASCII. */
+static void publish(volatile mailbox_t *mb, const mbx_status_t *st)
+{
+    mbx_status_t ui = *st;
+
+    texto_ascii(ui.title, st->title, MBX_TEXT);
+    texto_ascii(ui.artist, st->artist, MBX_TEXT);
+    texto_ascii(ui.album, st->album, MBX_TEXT);
+    mbx_publish(mb, &ui);
 }
 
 static void usage(const char *prog)
@@ -118,7 +131,7 @@ int main(int argc, char **argv)
         if (pl.changes != last_changes) {
             last_changes = pl.changes;
             player_status(&pl, &st);
-            mbx_publish(mb, &st);
+            publish(mb, &st);
             printf("[%s] pista %u/%u: %s - %s\n", mbx_state_name(st.state),
                    (unsigned)st.track + 1, (unsigned)st.total, st.title, st.artist);
             fflush(stdout);
