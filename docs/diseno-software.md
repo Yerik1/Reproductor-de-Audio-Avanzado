@@ -1,13 +1,13 @@
 # Diseño de software
 
-**Issue:** DOC-01 (base) · Contrato de hardware: [mapa-registros.md](mapa-registros.md) · Arquitectura: [arquitectura.md](arquitectura.md)
+**Issue:** DOC-01 (base), UI-02, UI-03, UI-04 · Contrato de hardware: [mapa-registros.md](mapa-registros.md) · Arquitectura: [arquitectura.md](arquitectura.md)
 
 ## Programas
 
 | Programa | Procesador | Fuente | Función |
 |---|---|---|---|
 | `reproductor` | HPS, Linux, binario estático | `sw/src/main_hps.c` | Catálogo de la SD, máquina de estados, lectura de WAV, conversión a 48 kHz y envío de muestras a `audio_proc` |
-| `control` | Nios V/m, bare metal | `sw/niosv/control/main.c` | ISR de botones, comandos al HPS, volumen desde el ADC, interfaz y medición de latencia |
+| `control` | Nios V/m, bare metal | `sw/niosv/control/` | ISR de botones, comandos al HPS, volumen desde el ADC, pantalla OLED, consola y medición de latencia |
 | `bringup` | Nios V/m, bare metal | `sw/niosv/bringup/main.c` | Prueba de la etapa 1 sin HPS |
 
 ## Módulos del HPS
@@ -19,6 +19,7 @@
 | `resampler` | Interpolación lineal con posición Q32.32 hacia 48 kHz, por bloques | 9 verificaciones: identidad, monotonía, 44,1 kHz, equivalencia por bloques, mono |
 | `mailbox` | Cola de comandos y estado con contador de secuencia | 5 verificaciones: cola llena, orden, lectura consistente |
 | `player` | Máquina de estados y alimentación de la FIFO a través de `audio_out_t` | 21 verificaciones con `audio_proc` simulado: lista completa bit-exacta, pausa, siguiente, stop, navegación circular |
+| `texto` | Convierte título, artista y álbum (UTF-8 o Latin-1) a ASCII antes de publicarlos en el buzón, porque la fuente de la pantalla solo tiene ASCII | 8 verificaciones: acentos, ñ, comillas y guiones tipográficos, emoji, controles, truncado |
 
 `player` no accede al hardware directamente: recibe una interfaz `audio_out_t` (espacio en la FIFO, FIFO vacía, escribir, `CTRL`, `TRACK`). En la placa la implementa `main_hps.c` con punteros a la ventana del puente LW obtenida con `mmap` de `/dev/mem`; en las pruebas, un modelo que consume 48 muestras por milisegundo.
 
@@ -70,6 +71,28 @@ Cada lado escribe solo sus campos, así que no se necesitan bloqueos entre proce
 
 La ISR del Nios V lee y limpia el registro de edge capture del PIO, cuenta el evento y guarda `mtime`. El lazo principal envía el comando y, cuando el HPS lo consume, imprime la latencia (CTL-02). Los botones de la DE1-SoC tienen antirrebote por Schmitt trigger en la placa.
 
+## Pantalla OLED (UI-02, UI-03, UI-04)
+
+Módulos del Nios V en `sw/niosv/control/`:
+
+| Módulo | Responsabilidad |
+|---|---|
+| `oled` | I2C por software sobre `oled_pio` (SCL de unos 160 kHz), detección en 0x3C o 0x3D, inicialización del SSD1306 y envío de una página de 128 bytes |
+| `ui` | Composición de la pantalla en un framebuffer de 8 × 128 bytes, sin acceso al hardware; se prueba en PC (14 verificaciones) |
+| `fuente` | Fuente de 5 × 7 píxeles para ASCII 0x20–0x7E y los iconos reproducir, pausa y stop |
+| `consola` | Salida por la JTAG UART escrita en sus registros; descarta la salida si no hay un host leyendo, para no bloquear el lazo al arrancar sin la PC |
+
+| Línea | Contenido |
+|---|---|
+| 0 (invertida) | Icono y estado (Detenido, Reproduciendo, Pausado) y pista `NN/NN` |
+| 1–3 | Título, artista y álbum; si no caben en 21 caracteres se desplazan un carácter cada 300 ms |
+| 4 | Tiempo transcurrido / duración y frecuencia del WAV |
+| 5 | Barra de progreso |
+| 6 | `Filtro:` y volumen en % de la posición del potenciómetro (o `Vol fijo`) |
+| 7 | Nombre del filtro activo, leído de `audio_proc` (coincide con SW1..SW0) |
+
+El tiempo sale del registro `TIME` de `audio_proc`, el mismo que muestran HEX3..HEX0. La pantalla se recompone cada 40 ms y solo se envían las páginas que cambiaron, una por vuelta del lazo (unos 7 ms), para que la atención de los botones no espere a la pantalla. Si la pantalla no responde, el sistema sigue funcionando y se reintenta la detección cada 2 s.
+
 ## Volumen (VOL-01, VOL-02)
 
 | Elemento | Valor |
@@ -88,7 +111,7 @@ La curva cuadrática da más resolución en volúmenes bajos, donde el oído dis
 |---|---|---|
 | FIFO de `audio_proc` | 4096 × 32 bits (16 KB, M10K) | 85 ms de audio a 48 kHz entre escrituras del HPS |
 | Buzón | 4 KB en la FPGA, 304 B usados (`mailbox_t`) | Comandos y estado HPS ↔ Nios V |
-| RAM del Nios V | 256 KB en la FPGA | Programa `control` y su pila |
+| RAM del Nios V | 256 KB en la FPGA | Programa `control`, framebuffer de la pantalla (2 × 1 KB) y pila |
 | Memoria de bloques total (reporte de Quartus) | 2 292 736 bits (56 %), 286 de 397 bloques M10K (72 %) | Incluye las tres anteriores y los coeficientes FIR |
 | `reproductor` (`arm-linux-gnueabihf-size`) | 342 KB de código, 13 KB de datos, 69 KB de `bss` | Binario estático, sin dependencias de la imagen |
 | `catalog_t` | 30 472 B | Hasta 64 pistas con ruta y metadatos |
@@ -96,5 +119,5 @@ La curva cuadrática da más resolución en volúmenes bajos, donde el oído dis
 
 ## Restricciones del profesor
 
-- HAL solo para interrupciones: `alt_ic_isr_register` en el Nios V; ningún otro `alt_*`.
+- HAL solo para interrupciones: `alt_ic_isr_register` en el Nios V; ningún otro `alt_*`. La consola y la pantalla escriben directamente en los registros de la JTAG UART y del PIO.
 - Acceso a periféricos con punteros a las bases de `system.h`, sin `IOWR`/`IORD`.

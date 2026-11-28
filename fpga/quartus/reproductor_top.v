@@ -1,5 +1,5 @@
 // Top-level del reproductor en la DE1-SoC: instancia el sistema de Platform Designer y
-// conecta pulsadores, switches, displays, codec WM8731, ADC y los pines del HPS.
+// conecta pulsadores, switches, displays, codec WM8731, ADC, pantalla OLED y los pines del HPS.
 module reproductor_top (
     input  wire       CLOCK_50,
     input  wire       CLOCK3_50,
@@ -23,6 +23,7 @@ module reproductor_top (
     output wire       ADC_DIN,
     input  wire       ADC_DOUT,
     output wire       ADC_SCLK,
+    inout  wire [1:0] GPIO_0,
     // HPS
     output wire [14:0]  HPS_DDR3_ADDR,
     output wire [2:0]   HPS_DDR3_BA,
@@ -108,6 +109,7 @@ module reproductor_top (
         .adc_cs_n                  (ADC_CS_N),
         .adc_dout                  (ADC_DOUT),
         .adc_din                   (ADC_DIN),
+        .oled_export               (GPIO_0[1:0]),
         .memory_mem_a                             (HPS_DDR3_ADDR),
         .memory_mem_ba                            (HPS_DDR3_BA),
         .memory_mem_ck                            (HPS_DDR3_CK_P),
