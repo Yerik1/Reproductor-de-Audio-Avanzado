@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Compila una aplicacion del Nios V/m contra el sistema generado y, con "descargar", la carga
-# por JTAG y abre la terminal de la JTAG UART.
-# Uso: sw/niosv/build.sh <aplicacion> [descargar]
+# Compila una aplicacion del Nios V/m contra el sistema generado.
+#   descargar : la carga por JTAG y abre la terminal de la JTAG UART
+#   hex       : genera fpga/quartus/ram.hex para inicializar la RAM del Nios V en el bitstream
+# Uso: sw/niosv/build.sh <aplicacion> [descargar|hex]
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 APP=${1:-bringup}
@@ -17,7 +18,12 @@ cmake -G "Unix Makefiles" -S "$B/app" -B "$B/app/build"
 make -C "$B/app/build"
 ELF=$(find "$B/app/build" -maxdepth 1 -name "*.elf" | head -n1)
 echo "ELF: $ELF"
-if [[ "${2:-}" == "descargar" ]]; then
-    niosv-download -g "$ELF"
-    juart-terminal
-fi
+case "${2:-}" in
+    descargar)
+        niosv-download -g "$ELF"
+        juart-terminal
+        ;;
+    hex)
+        python3 "$ROOT/tools/elf2hex.py" "$ELF" "$ROOT/fpga/quartus/ram.hex" --size 262144
+        ;;
+esac

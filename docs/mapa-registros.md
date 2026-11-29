@@ -8,7 +8,7 @@ Las direcciones son las mismas para el Nios V y para el HPS: el puente LW del HP
 
 | Componente | Dirección | Tamaño | Maestros | IRQ Nios V | Función |
 |---|---|---|---|---|---|
-| `ram` | `0x00000000` | 256 KB | Nios V | — | Programa y datos del Nios V |
+| `ram` | `0x00000000` | 256 KB | Nios V | — | Programa y datos del Nios V; se inicializa con `fpga/quartus/ram.hex` en el bitstream |
 | `cpu.dm_agent` | `0x0A000000` | — | Nios V | — | Módulo de depuración |
 | `audio_proc_0` | `0xFF200000` | 64 B | Nios V, HPS | — | Muestras, filtros, volumen, tiempo y 7 segmentos |
 | `key_pio` | `0xFF200050` | 16 B | Nios V | 2 | KEY3..KEY0, flanco de subida de `~KEY` (al presionar) |
