@@ -3,7 +3,8 @@
  *     KEY3 anterior   KEY2 stop   KEY1 reproducir/pausa   KEY0 siguiente
  *   Volumen: ADC CH0 -> VOLUME de audio_proc (fijo si el HPS lo indica en el buzon).
  *   Interfaz: pantalla OLED con estado, pista N/total, metadatos, tiempo, filtro y volumen;
- *   la misma informacion y la latencia de cada boton salen por la JTAG UART. */
+ *   la misma informacion y la latencia de cada boton salen por la JTAG UART.
+ *   El programa queda en la RAM inicializada del bitstream: arranca al configurarse la FPGA. */
 #include <stddef.h>
 #include <stdint.h>
 #include <string.h>

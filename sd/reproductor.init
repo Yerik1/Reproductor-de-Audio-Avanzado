@@ -1,0 +1,25 @@
+#!/bin/sh
+# /etc/init.d/reproductor: inicia el reproductor al arrancar (enlace /etc/rc5.d/S95reproductor).
+PID=/var/run/reproductor.pid
+
+case "$1" in
+    start)
+        /home/root/iniciar.sh > /dev/console 2>&1 &
+        echo $! > $PID
+        ;;
+    stop)
+        [ -f $PID ] && kill "$(cat $PID)" 2>/dev/null
+        killall reproductor 2>/dev/null
+        rm -f $PID
+        ;;
+    restart)
+        $0 stop
+        sleep 1
+        $0 start
+        ;;
+    *)
+        echo "uso: $0 {start|stop|restart}"
+        exit 1
+        ;;
+esac
+exit 0

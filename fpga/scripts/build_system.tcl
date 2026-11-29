@@ -125,11 +125,14 @@ connect_agent cpu.instruction_manager cpu.dm_agent       0x0A000000
 connect_agent cpu.data_manager        cpu.dm_agent       0x0A000000
 
 # ---------------------------------------------------------------- memoria del Nios V (256 KB)
+# Se inicializa con el programa de control (ram.hex) para que el Nios V arranque sin JTAG.
 add_instance ram altera_avalon_onchip_memory2
 set_instance_parameter_value ram memorySize           262144
 set_instance_parameter_value ram dualPort             true
 set_instance_parameter_value ram singleClockOperation true
-set_instance_parameter_value ram initMemContent       false
+set_instance_parameter_value ram initMemContent       true
+set_instance_parameter_value ram useNonDefaultInitFile true
+set_instance_parameter_value ram initializationFileName ram.hex
 clock_and_reset ram clk1 reset1
 connect_agent cpu.data_manager        ram.s1 0x00000000
 connect_agent cpu.instruction_manager ram.s2 0x00000000

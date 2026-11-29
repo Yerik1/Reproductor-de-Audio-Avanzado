@@ -61,6 +61,19 @@ static void publish(volatile mailbox_t *mb, const mbx_status_t *st)
     mbx_publish(mb, &ui);
 }
 
+/* Tiempo desde el inicio del kernel hasta que el reproductor queda listo (QA-02). */
+static void report_uptime(void)
+{
+    FILE *f = fopen("/proc/uptime", "r");
+    double up;
+
+    if (!f)
+        return;
+    if (fscanf(f, "%lf", &up) == 1)
+        printf("[arranque] reproductor listo a los %.2f s de iniciado el kernel\n", up);
+    fclose(f);
+}
+
 static void usage(const char *prog)
 {
     fprintf(stderr, "uso: %s [-d directorio_canciones] [-f]\n"
@@ -71,8 +84,9 @@ int main(int argc, char **argv)
 {
     static catalog_t cat;
     static player_t pl;
-    const char *dir = "/root/musica";
+    const char *dir = "/home/root/musica";
     uint32_t flags = 0, last_changes = 0xFFFFFFFFu, cmd;
+    int reported = 0;
     struct timespec ts = {0, POLL_NS};
     volatile mailbox_t *mb;
     mbx_status_t st;
@@ -134,6 +148,10 @@ int main(int argc, char **argv)
             publish(mb, &st);
             printf("[%s] pista %u/%u: %s - %s\n", mbx_state_name(st.state),
                    (unsigned)st.track + 1, (unsigned)st.total, st.title, st.artist);
+            if (!reported) {
+                report_uptime();
+                reported = 1;
+            }
             fflush(stdout);
         }
         nanosleep(&ts, NULL);

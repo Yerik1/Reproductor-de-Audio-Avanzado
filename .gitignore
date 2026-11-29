@@ -18,6 +18,7 @@ fpga/quartus/reproductor_soc/
 fpga/quartus/reproductor_soc.qsys
 fpga/quartus/*.sopcinfo
 fpga/quartus/logs/
+fpga/quartus/ram.hex
 *.qpf.bak
 
 # Simulacion
@@ -34,6 +35,10 @@ modelsim.ini
 sw/build*/
 sw/niosv/build/
 *.o
+
+# Canciones convertidas
+sd_final/
+sd_prueba/
 
 # Python
 __pycache__/
