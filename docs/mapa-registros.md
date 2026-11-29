@@ -2,6 +2,37 @@
 
 **Issue:** ARC-03, UI-02 · **Estado:** registros de `audio_proc` verificados en simulación y en la placa desde el HPS y el Nios V; mapa generado por [`fpga/scripts/build_system.tcl`](../fpga/scripts/build_system.tcl).
 
+## Arquitectura interna de `audio_proc`
+
+```mermaid
+flowchart LR
+    AVS["Esclavo Avalon-MM s0<br/>(32 bits, latencia rd = 1)"] --> REGS["Banco de registros<br/>CTRL · VOLUME · TRACK<br/>COEF_ADDR/DATA · STATUS"]
+    AVS -- "DATA [31:0]" --> FIFO["audio_proc_fifo<br/>4096 x 32 bits (M10K)"]
+    SW["SW1..0"] --> SYNC["Sincronizador<br/>2 flip-flops"] --> FIR
+    REGS --> FIR["audio_proc_fir<br/>Historial L/R (128x16)<br/>4 bancos coef (512x16)<br/>2x MAC 40b + Vol Q1.15"]
+    FIFO -- "pop (cuando RUN=1)" --> FIR
+    FIR -- "out_l, out_r" --> WR["FSM Maestra Avalon-MM m0<br/>W_IDLE/RD/BACKOFF/WL/WR"]
+    WR -- "0x4 FIFOSPACE / 0x8 L / 0xC R" --> AC["Audio Core"]
+    WR -- "sample_done" --> CNT["Contador PLAYED<br/>Divisor FS_HZ=48000<br/>BCD MM:SS + Estadísticas"]
+    CNT --> HEX["Decodificadores 7 seg<br/>HEX3..0 (MM:SS) · HEX5..4 (TRACK)"]
+    REGS --> HEX
+```
+
+### Justificación aritmética del *datapath* (Q1.15 y acumulador de 40 bits)
+
+- **Representación de señal y coeficientes:** Las muestras PCM de entrada y los coeficientes FIR $h[k]$ se representan en complemento a dos Q1.15 ($[-1, 1 - 2^{-15}]$), salvo cuando la respuesta requiere ligera ganancia (los filtros diseñados con ventana Hamming cumplen $\sum_{k=0}^{126} |h[k]| < 2,1$).
+- **Dimensionamiento del acumulador sin desbordamiento:** Cada producto `hl_q * c_q` ocupa 32 bits con signo (formato Q2.30, rango hasta $2^{30}$). Al sumar hasta $N_T = 128$ términos, la suma máxima teórica es $128 \times 2^{30} = 2^{37}$, que cabe con margen completo en el acumulador `acc_l/acc_r` de **40 bits con signo** (8 bits de guarda sobre Q2.30, rango $\pm 2^{39}-1$).
+- **Redondeo simétrico y saturación:** Antes de truncar los 15 bits fraccionarios (`>>> 15`), se suma $2^{14} = 16384$ (`acc + 40'sd16384`) para redondear al entero más cercano sin sesgo DC. Luego `sat16()` recorta el resultado al intervalo $[-32768, 32767]$. En la etapa de volumen `S_VOL`, la ganancia sin signo `volume` (donde `0x8000` representa $1,0$) multiplica la salida filtrada y vuelve a redondear (`+ 33'sd16384 >>> 15`) y saturar.
+
+### Temporización de interfaces y *pipeline*
+
+1. **Esclavo Avalon-MM (`s0` a `50 MHz`):** Las escrituras (`avs_write`) se registran en el flanco de subida del reloj sin ciclos de espera (`waitrequest` implícito en 0). Las lecturas (`avs_read`) responden en el ciclo siguiente (**latencia fija de lectura = 1 ciclo**).
+2. **Latencia del motor FIR (`audio_proc_fir`):**
+   - **Modo *bypass* (`sel = 0`):** `S_IDLE` $\to$ `S_VOL` $\to$ `S_OUT` $\to$ `S_IDLE` (**3 ciclos** en `u_fir`, ~5 ciclos totales con `eng`).
+   - **Modo FIR activo (`sel = 1..3`):** `E_LOAD` (1 ciclo) + `S_MAC` (`128` ciclos leyendo historial/coeficientes con pipeline `v1` y `v2`) + `S_DRAIN` (2 ciclos para vaciar `v1/v2`) + `S_SCALE` (1) + `S_VOL` (1) + `S_OUT` (1) = **~135 ciclos por muestra estéreo** (`2,70 µs` a `50 MHz`), consumiendo apenas el `13,0 %` del presupuesto de `1041` ciclos disponibles entre muestras a `48 kHz` (`20,83 µs`).
+   - El cambio de filtro por `SW1..0` o registro `CTRL` surte efecto en la **siguiente muestra** que sale de la FIFO (`20,83 µs` << `100 ms`).
+3. **Maestro Avalon-MM (`m0` hacia Audio Core):** Opera con *handshaking* completo de `avm_waitrequest`. Al iniciar (`credits == 0`), lee `AC_FIFOSPACE` (`0x4`) en `W_RD`; toma $\min(\text{WSLC}, \text{WSRC})$ como créditos disponibles. Si ambos son 0, espera `256` ciclos en `W_BACKOFF` antes de reconsultar. Con crédito $\ge 1$, escribe `LEFTDATA` (`0x8`) en `W_WL` manteniendo dirección, dato y `avm_write=1` estables hasta que `avm_waitrequest == 0`, e inmediatamente pasa a `W_WR` para escribir `RIGHTDATA` (`0xC`), garantizando pares L/R atómicos incluso ante un `FLUSH`.
+
 ## Mapa de memoria
 
 Las direcciones son las mismas para el Nios V y para el HPS: el puente LW del HPS empieza en `0xFF200000`, así que el HPS ve `audio_proc_0` en el offset `0x00000` y `mailbox` en `0x10000` de su ventana. Se conservan las direcciones del DE1-SoC Computer de FPGAcademy para los periféricos de University Program.

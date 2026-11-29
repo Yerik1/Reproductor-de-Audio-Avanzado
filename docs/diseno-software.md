@@ -131,7 +131,7 @@ La curva cuadrática da más resolución en volúmenes bajos, donde el oído dis
 |---|---|---|
 | FIFO de `audio_proc` | 4096 × 32 bits (16 KB, M10K) | 85 ms de audio a 48 kHz entre escrituras del HPS |
 | Buzón | 4 KB en la FPGA, 304 B usados (`mailbox_t`) | Comandos y estado HPS ↔ Nios V |
-| RAM del Nios V | 256 KB en la FPGA | Programa `control`, framebuffer de la pantalla (2 × 1 KB) y pila |
+| RAM del Nios V | 256 KB en la FPGA (256 M10K) | Programa `control` (`108,54 KB` código+datos; `117 656 B` = `44,9 %` en `ram.hex`, `141,10 KB` libres para pila y *heap*), framebuffer de la pantalla (2 × 1 KB) |
 | Memoria de bloques total (reporte de Quartus) | 2 292 736 bits (56 %), 286 de 397 bloques M10K (72 %) | Incluye las tres anteriores y los coeficientes FIR |
 | `reproductor` (`arm-linux-gnueabihf-size`) | 384 KB de código, 13 KB de datos, 69 KB de `bss` | Binario estático, sin dependencias de la imagen |
 | `catalog_t` | 30 472 B | Hasta 64 pistas con ruta y metadatos |
@@ -141,3 +141,39 @@ La curva cuadrática da más resolución en volúmenes bajos, donde el oído dis
 
 - HAL solo para interrupciones: `alt_ic_isr_register` en el Nios V; ningún otro `alt_*`. La consola y la pantalla escriben directamente en los registros de la JTAG UART y del PIO.
 - Acceso a periféricos con punteros a las bases de `system.h`, sin `IOWR`/`IORD`.
+
+## Referencia de API e interfaces públicas
+
+### Módulos del HPS (`sw/src/`)
+
+| Archivo | Tipos y constantes clave | Funciones públicas | Contrato y notas de uso |
+|---|---|---|---|
+| `wav.h` | `wav_info_t`, códigos `WAV_OK`, `WAV_ERR_*` | `int wav_parse(FILE *f, wav_info_t *info)`<br>`int wav_probe(const char *path, wav_info_t *info)`<br>`const char *wav_strerror(int code)` | Recorre chunks RIFF sin asumir orden fijo; valida PCM 16 bits, 1–2 canales, 8–48 kHz; extrae `INAM`, `IART`, `IPRD` de `LIST/INFO`. |
+| `catalog.h` | `track_t`, `catalog_t` (`CATALOG_MAX = 64`) | `int catalog_load(catalog_t *c, const char *dir)` | Orden lexicográfico de `.wav`; omite ocultos; contabiliza archivos inválidos en `rejected`; usa nombre de archivo sin extensión si falta `INAM`. |
+| `resampler.h` | `resampler_t`, `RS_ONE` (`1ULL << 32`) | `void rs_init(resampler_t *r, uint32_t rate_in, uint32_t rate_out, uint16_t channels)`<br>`size_t rs_process(resampler_t *r, const int16_t *in, size_t in_frames, size_t *in_used, uint32_t *out, size_t out_max)`<br>`uint32_t rs_pack(int16_t l, int16_t r)` | Conversor por bloques con acumulador Q32.32; duplica canal si es mono; empaqueta `[31:16]=L`, `[15:0]=R`. |
+| `mailbox.h` | `mailbox_t`, `mbx_status_t`, `MBX_MAGIC` (`"MBX1"`), `MBX_CMD_*`, `MBX_ST_*` | HPS: `mbx_hps_init`, `mbx_pop_cmd`, `mbx_publish`<br>Nios V: `mbx_ready`, `mbx_push_cmd`, `mbx_read_status`<br>Común: `mbx_state_name` | Memoria compartida de palabras de 32 bits compatible ARM/RISC-V little-endian; lectura coherente mediante contador de secuencia `seq` par/impar. |
+| `player.h` | `audio_out_t` (callbacks `fifo_space`, `fifo_idle`, `write`, `ctrl`, `track`), `player_t` | `void player_init(player_t *p, const catalog_t *cat, const audio_out_t *out)`<br>`void player_command(player_t *p, uint32_t cmd)`<br>`void player_poll(player_t *p)`<br>`void player_status(const player_t *p, mbx_status_t *s)`<br>`void player_close(player_t *p)` | Desacoplado del hardware mediante `audio_out_t`, lo que permite ejecutar las pruebas de máquina de estados en PC con modelo temporal. |
+| `texto.h` | — | `void texto_ascii(char *dst, const char *src, size_t n)` | Translitera UTF-8/Latin-1 a ASCII imprimible (`0x20–0x7E`) para la fuente 5×7 de la OLED y garantiza terminación nula. |
+
+### Módulos del Nios V/m (`sw/niosv/control/`)
+
+| Archivo | Macros / Tipos | Funciones públicas | Responsabilidad |
+|---|---|---|---|
+| `hw.h` | `REG(base, off)`, `MTIME_LO`, `CLK_HZ` (`50000000u`) | — | Punteros `volatile uint32_t *` directos sin macros `IOWR`/`IORD`. |
+| `oled.h` | Dirección I2C `0x3C` / `0x3D` | `uint32_t oled_init(void)`<br>`int oled_page(uint32_t page, const uint8_t data[128])` | Bit-banging I2C en colector abierto sobre `oled_pio`; retorna 0 al recibir ACK completo de página. |
+| `ui.h` | `ui_view_t`, `UI_COLS` (21), `UI_PAGES` (8), `UI_WIDTH` (128) | `void ui_render(uint8_t fb[UI_PAGES][UI_WIDTH], const ui_view_t *v)`<br>`uint32_t ui_scroll_offset(uint32_t len, uint32_t step)` | Composición pura de framebuffer sin hardware; verificada con 14 casos en PC. |
+| `consola.h` | — | `void con_printf(const char *fmt, ...)` | Escritura directa a registros de `jtag_uart`; descarta si no hay actividad de host (`AC = 0`) tras 20 ms para no bloquear el lazo autónomo. |
+
+## Requisitos de software y lista de chequeo de cumplimiento
+
+| ID | Requisito (SPECSP2 / Profesor) | Implementación y verificación | Estado |
+|---|---|---|---|
+| `REQ-SW-01` | Soportar ≥ 10 canciones en tarjeta SD (WAV 16 bits, 8/16/44,1 kHz) | `catalog_load` soporta hasta 64 pistas; `wav_parse` + `resampler` cubren 8–48 kHz mono/estéreo (`sw/tests/test_main.c`: 39 pruebas en `wav`/`catalog`/`resampler`). | [x] Cumplido |
+| `REQ-SW-02` | Extracción de metadatos (título, artista, álbum, duración) | `wav_parse` extrae `LIST/INFO` (`INAM`, `IART`, `IPRD`) y calcula `duration_ms`; `texto_ascii` normaliza acentos para OLED (8 pruebas). | [x] Cumplido |
+| `REQ-SW-03` | Controles play, pausa, stop, anterior y siguiente con lista circular y reproducción continua | `player_command` y `player_poll` (`sw/src/player.c`); 21 pruebas unitarias en host sobre `audio_out_t` simulado. | [x] Cumplido |
+| `REQ-SW-04` | Botones de control atendidos por interrupciones | `key_isr` en `sw/niosv/control/main.c` registrada con `alt_ic_isr_register` sobre `key_pio` (IRQ 2). | [x] Cumplido |
+| `REQ-SW-05` | Visualización de metadatos, número de pista, total y filtro activo en pantalla externa | `ui_render` + `oled_page` muestran estado, `NN/NN`, título/artista/álbum con scroll, progreso, volumen y filtro activo leído de `audio_proc` (14 pruebas de `ui`). | [x] Cumplido |
+| `REQ-SW-06` | Control de volumen mediante potenciómetro en ADC AD7928 | Lectura de `ADC_CH0` (`0xFF204000`) en modo auto-actualización y ganancia cuadrática escrita en `AP_REG_VOLUME`. | [x] Cumplido |
+| `REQ-SW-07` | Tiempo de inicio del sistema < 10 s y cambio de canción < 2 s | Arranque medido en placa: ~2,27 s en U-Boot + ~2,27 s de kernel (~4,6 s total); transición entre pistas en ~0,2 ms en simulación. | [x] Cumplido |
+| `REQ-SW-08` | Respuesta a botones < 200 ms | ISR captura `MTIME_LO` y el lazo principal despacha comandos al buzón y mide la latencia en consola (`KEYx aplicado por el HPS en ... ms`). | [x] Cumplido |
+| `REQ-SW-09` | SO mínimo en HPS sin interacción directa; acceso MMIO sin `IOWR`/`IORD` ni `alt_*` fuera de IRQ | Arranque autónomo con `/etc/init.d/reproductor` y `mmap(/dev/mem)`; Nios V usa `REG()` directo sobre `system.h` y solo `alt_ic_isr_register` del HAL. | [x] Cumplido |

@@ -1,0 +1,664 @@
+\documentclass[conference]{IEEEtran}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-nodecimaldot,es-noshorthands]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[detect-all]{siunitx}
+\usepackage{cite}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,fit,automata,babel}
+\usepackage{tikz-timing}
+\usepackage[hidelinks]{hyperref}
+
+\renewcommand{\arraystretch}{1.12}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+
+\title{Co-diseño Hardware/Software de un Sistema en Chip Heterogéneo en FPGA para Reproductor de Audio Digital con Filtrado FIR Personalizado}
+
+\author{
+\IEEEauthorblockN{
+Gabriel Bolaños Barboza\IEEEauthorrefmark{1},
+Yerik Chaves Serrano\IEEEauthorrefmark{2},
+Emmanuel Esquivel Chavarría\IEEEauthorrefmark{3} y
+Sergio Marín Zuñiga\IEEEauthorrefmark{4}
+}
+\IEEEauthorblockA{
+Escuela de Ingeniería en Computadores, Instituto Tecnológico de Costa Rica (ITCR)\\
+CE-1113 Sistemas Empotrados, Cartago, Costa Rica\\
+Correos: \IEEEauthorrefmark{1}gabolanos@estudiantec.cr,
+\IEEEauthorrefmark{2}ychaves@estudiantec.cr,
+\IEEEauthorrefmark{3}emesquivel@estudiantec.cr,
+\IEEEauthorrefmark{4}smz19@estudiantec.cr
+}
+}
+
+\maketitle
+
+\begin{abstract}
+Este artículo presenta el diseño, modelado, verificación e implementación de un Sistema en Chip (SoC) heterogéneo para un reproductor de audio digital autónomo sobre la plataforma Terasic DE1-SoC (Cyclone V \texttt{5CSEMA5F31C6}). Aplicando una metodología estructurada de co-diseño hardware/software, el sistema separa el plano de datos ---ejecutado en el procesador ARM Cortex-A9 (HPS) bajo Linux mínimo para gestión de microSD, parseo WAV y remuestreo en punto fijo Q32.32 hacia \SI{48}{kHz}--- del plano de control en tiempo real ---implementado en un núcleo \emph{soft-core} RISC-V Nios V/m en \emph{bare metal} encargado de las interrupciones de botones, lectura del ADC de volumen y manejo I2C de una pantalla OLED SSD1306---. Ambos procesadores se comunican sin bloqueos mediante un buzón en memoria compartida de \SI{4}{KB} protegido con contador de secuencia. En la FPGA se diseñó el módulo personalizado \texttt{audio\_proc}, accesible por Avalon-MM, que integra una FIFO de \num{4096} muestras (\SI{85.3}{ms}), un motor secuencial de tres filtros FIR de \num{127} \emph{taps} en aritmética Q1.15 (pasa-bajos, pasa-altos y pasa-banda con \num{2} multiplicadores MAC y \num{6} bloques DSP totales incluyendo volumen), escalamiento de volumen post-filtro, un maestro Avalon-MM hacia el Audio Core WM8731 y control por hardware de displays de 7 segmentos. La verificación pre-integración en Icarus Verilog y Questa superó \num{90} aserciones con coincidencia bit-exacta en \num{9216} muestras simuladas; la suite de software completó \num{87} pruebas unitarias sin fallos, el cambio de filtro responde en \SI{20.8}{\micro s} y el arranque autónomo desde microSD completa en $\approx\SI{4.6}{s}$.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Co-diseño hardware/software, SoC-FPGA, DE1-SoC, Nios V, ARM Cortex-A9, filtro FIR Q1.15, Avalon-MM, procesamiento digital de audio.
+\end{IEEEkeywords}
+
+% ==============================================================================
+\section{Introducción}
+% ==============================================================================
+El diseño de sistemas embebidos modernos sobre plataformas híbridas SoC-FPGA demanda equilibrar métricas contrapuestas de latencia determinista, rendimiento sostenido de datos, consumo de recursos lógicos y complejidad de desarrollo de software. En aplicaciones de audio digital con filtrado en tiempo real, las tareas de almacenamiento masivo, sistemas de archivos y decodificación de formatos se benefician ampliamente de un procesador de propósito general y memoria DDR3 externa, mientras que el procesamiento continuo muestra a muestra, la atención determinista de periféricos físicos y la sincronización directa con convertidores DAC requieren lógica dedicada o ejecución \emph{bare metal} libre de latencias de sistema operativo.
+
+La plataforma Terasic DE1-SoC~\cite{terasic_de1soc}, basada en el dispositivo Intel Cyclone V SoC \texttt{5CSEMA5F31C6}, ofrece un entorno idóneo para explorar esta partición al integrar un \emph{Hard Processor System} (HPS) ARM Cortex-A9 de doble núcleo con una matriz FPGA programable conectada mediante puentes AXI/Avalon-MM de baja latencia. El presente trabajo documenta la metodología de co-diseño, la arquitectura resultante, la microarquitectura del módulo de hardware personalizado \texttt{audio\_proc}, la pila de software heterogénea, las herramientas de ingeniería construidas y la evaluación de verificación y recursos del reproductor de audio desarrollado para el curso CE-1113 Sistemas Empotrados.
+
+Las principales contribuciones de esta implementación son:
+\begin{enumerate}
+    \item Una arquitectura heterogénea desacoplada en tres dominios cooperantes: HPS (plano de datos), Nios V/m en \emph{bare metal} (plano de control) y acelerador HDL \texttt{audio\_proc} (plano de procesamiento DSP y salida al códec).
+    \item Un motor FIR secuencial en HDL de \num{127} \emph{taps} con cuatro bancos en RAM embebida M10K (\num{2} multiplicadores MAC y \num{6} bloques DSP físicos en total con la etapa de volumen; \num{135} ciclos por muestra estéreo a \SI{50}{MHz}), capaz de aplicar tres filtros seleccionables en tiempo real con latencia de conmutación de una muestra (\SI{20.83}{\micro s}).
+    \item Un protocolo de comunicación inter-procesador libre de bloqueos (\emph{lock-free}) por buzón compartido entre ARM y RISC-V, junto con un flujo de arranque autónomo desde tarjeta microSD sin necesidad de intervención humana ni consola.
+\end{enumerate}
+
+% ==============================================================================
+\section{Metodología de Diseño de Sistema y Partición HW/SW}
+% ==============================================================================
+
+\subsection{Flujo Metodológico de Co-diseño}
+El proyecto adoptó una metodología incremental en seis fases (Fig.~\ref{fig:metodologia}) enfocada en validar matemáticamente el procesamiento de señal y aislar los riesgos de integración antes de ensamblar el sistema completo en placa.
+
+\begin{figure}[!t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=5mm and 6mm,
+    box/.style={draw, rounded corners=2pt, fill=blue!5, text width=2.55cm, align=center, font=\footnotesize, minimum height=1.05cm},
+    arr/.style={-{Stealth[length=2mm]}, thick}
+]
+    \node[box] (f1) {\textbf{1. Especificación}\\Restricciones WM8731, \emph{bare metal}, métricas};
+    \node[box, right=of f1] (f2) {\textbf{2. Modelo de Oro}\\Filtros Hamming y aritmética Q1.15 en Python};
+    \node[box, right=of f2] (f3) {\textbf{3. Partición HW/SW}\\Análisis de \emph{trade-offs} y mapa Avalon-MM};
+    \node[box, below=of f3] (f4) {\textbf{4. Verificación Aislada}\\90 checks RTL y 87 pruebas C en PC};
+    \node[box, left=of f4] (f5) {\textbf{5. Integración}\\Etapa 1: Nios V\\Etapa 2: HPS+Buzón\\Etapa 3: OLED+SD};
+    \node[box, left=of f5] (f6) {\textbf{6. Validación}\\Arranque autónomo, pruebas en DE1-SoC y reportes EDA};
+
+    \draw[arr] (f1) -- (f2);
+    \draw[arr] (f2) -- (f3);
+    \draw[arr] (f3) -- (f4);
+    \draw[arr] (f4) -- (f5);
+    \draw[arr] (f5) -- (f6);
+    \draw[arr, dashed] (f4.east) -- ++(4mm,0) |- ([yshift=4.5mm]f2.north) node[pos=0.5, above, font=\scriptsize]{Ajuste de coeficientes / FIFO} -- (f2.north);
+\end{tikzpicture}%
+}
+\caption{Flujo metodológico de co-diseño hardware/software en seis fases.}
+\label{fig:metodologia}
+\end{figure}
+
+\subsection{Análisis del Problema e Investigación Técnica}
+Del estudio de la plataforma DE1-SoC y de la especificación surgieron cuatro restricciones determinantes de ingeniería:
+
+\begin{enumerate}
+    \item \textbf{Frecuencia nativa del códec WM8731:} El núcleo de audio de University Program~\cite{fpgacademy_audio} alimenta al códec Wolfson WM8731~\cite{wolfson_wm8731} mediante un reloj maestro fijo $\text{MCLK} = \SI{12.288}{MHz}$ generado por el PLL de audio. A esta frecuencia de reloj, el códec opera de forma nativa a \SI{48}{kHz} (y \SI{8}{kHz} o \SI{32}{kHz}), pero \emph{no} soporta \SI{16}{kHz} directamente, y \SI{44.1}{kHz} requiere un MCLK de \SI{11.2896}{MHz} o reconfiguración fraccional entre pistas~\cite{wolfson_wm8731}. Fijar el dominio FPGA en \SI{48}{kHz} y trasladar la conversión de frecuencia al HPS elimina clics por reconfiguración del PLL/I2C y permite usar un solo banco de coeficientes por filtro.
+    \item \textbf{Variabilidad de planificación en Linux:} Aunque Linux en el HPS facilita el montaje de particiones en la microSD, no es un sistema operativo de tiempo real estricto. Para garantizar reproducción continua sin subdesbordamientos (\emph{underruns}), el hardware debe amortiguar pausas de planificación e I/O de disco. Una FIFO de $D = \num{4096}$ muestras estéreo de \SI{32}{bits} en \texttt{audio\_proc} provee una ventana temporal de:
+    \begin{equation}
+        T_{\text{FIFO}} = \frac{D}{f_s} = \frac{4096}{\SI{48000}{Hz}} \approx \SI{85.33}{ms},
+        \label{eq:tfifo}
+    \end{equation}
+    superior en más de un orden de magnitud al periodo de sondeo del reproductor (\SI{2}{ms}) y a los accesos típicos por bloque de archivo.
+    \item \textbf{Requisitos de \emph{bare metal} e interrupciones:} Las reglas de implementación exigen acceso directo por punteros a direcciones de memoria (sin macros \texttt{IOWR}/\texttt{IORD} ni funciones HAL \texttt{alt\_*}, con la única excepción autorizada de \texttt{alt\_ic\_isr\_register} para registrar interrupciones en Nios V~\cite{intel_niosv}). Atender botones físicos por interrupción directamente desde Linux requeriría construir un módulo de kernel o dispositivo UIO acoplado a la compilación del kernel de la imagen Terasic; delegar el plano de control al \emph{soft-core} Nios V/m resuelve de raíz este acoplamiento y demuestra dominio de programación \emph{bare metal}.
+    \item \textbf{Investigación experimental de arranque autónomo:} Para cumplir el encendido autónomo en menos de \SI{10}{s}, se probó inicialmente configurar la FPGA desde la memoria flash EPCQ de la tarjeta con \texttt{MSEL = 10010}. Aunque la programación y verificación por JTAG completaron sin error, la revisión de la placa incorpora una flash de \SI{128}{Mbit} que permanece bloqueada en \emph{configuration phase} tras el encendido. Se investigó y adoptó el esquema \emph{Fast Passive Parallel} (FPP $\times 32$) con \texttt{MSEL = 01010} y \emph{bitstream} comprimido (\texttt{reproductor.rbf}) cargado desde U-Boot en la partición FAT de la microSD, reduciendo además el ciclo de actualización de la FPGA a copiar un archivo.
+\end{enumerate}
+
+\subsection{Exploración de Alternativas y Compromisos (\emph{Trade-offs})}
+Las tablas~\ref{tab:tradeoff_arch}, \ref{tab:tradeoff_fir} y \ref{tab:tradeoff_perif} resumen la evaluación sistemática de alternativas arquitecturales que fundamenta la partición definitiva consignada en la Tabla~\ref{tab:particion}.
+
+\begin{table}[!t]
+\centering
+\caption{Comparación de alternativas para la arquitectura de procesamiento}
+\label{tab:tradeoff_arch}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}L{2.2cm}L{2.6cm}L{2.6cm}c@{}}
+\toprule
+\textbf{Alternativa} & \textbf{Ventajas} & \textbf{Desventajas / Riesgos} & \textbf{Decisión} \\
+\midrule
+Solo HPS (Linux) & Un solo binario C; acceso directo a SD y DDR3 & IRQ de botones requiere driver de kernel; no ejercita \emph{bare metal} & Descartada \\
+Solo Nios V/m & Control determinista y acceso directo a periféricos & Sin controlador SD/FAT32 nativo; limitado a \SI{256}{KB} on-chip & Descartada \\
+\textbf{HPS + Nios V/m + \texttt{audio\_proc}} & Linux maneja SD/WAV/remuestreo; Nios V atiende IRQ/ADC/OLED; buzón desacoplado & Requiere memoria compartida de \SI{4}{KB} y protocolo \emph{lock-free} & \textbf{Elegida} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[!t]
+\centering
+\caption{Comparación de alternativas para la implementación del filtro DSP}
+\label{tab:tradeoff_fir}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}L{2.1cm}L{2.4cm}L{2.0cm}c@{}}
+\toprule
+\textbf{Alternativa} & \textbf{Recursos} & \textbf{Latencia cambio} & \textbf{Decisión} \\
+\midrule
+FIR en SW (ARM) & 0 DSP; $\sim\SI{12}{M\,MAC/s}$ & Hasta \SI{85.3}{ms} (FIFO) & No (exige HDL) \\
+FIR paralelo HDL & $\ge 254$ mult. ($>87$ DSP disp.) & \SI{20}{ns} (1 ciclo) & No (no cabe) \\
+IP FIR Compiler & Bloques DSP y M10K & Variable & Prohibido \\
+\textbf{FIR secuencial HDL} & \textbf{6 DSP (2 MAC + vol.), 2 M10K} & \textbf{\SI{20.83}{\micro s} (1 muestra)} & \textbf{Elegida} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[!t]
+\centering
+\caption{Compromisos en visualización, muestreo y control de volumen}
+\label{tab:tradeoff_perif}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}L{1.8cm}L{2.5cm}L{2.7cm}L{3.1cm}@{}}
+\toprule
+\textbf{Subsistema} & \textbf{Opción descartada} & \textbf{Opción elegida} & \textbf{Justificación} \\
+\midrule
+Pantalla externa & VGA (\emph{framebuffer} en M10K) o LCD $16\times 2$ & \textbf{OLED SSD1306 I2C ($128\times 64$)} por PIO de \SI{2}{bits} & Cero M10K extra (diseño usa \SI{72}{\percent} M10K); \SI{2}{KB} en RAM Nios V \\
+Tasas 8/16/44,1 kHz & Reconfigurar PLL/WM8731 y 3 bancos por filtro & \textbf{Remuestreo Q32.32 en HPS a \SI{48}{kHz}} & Un juego de coeficientes, tiempo fijo, sin clics entre pistas \\
+Volumen digital & Escalamiento en SW antes de la FIFO & \textbf{Multiplicador HW post-FIR en \texttt{audio\_proc}} & Respuesta inmediata (\SI{20.8}{\micro s} vs. \SI{85.3}{ms}) y saturación única \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[!t]
+\centering
+\caption{Partición definitiva hardware/software del SoC}
+\label{tab:particion}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}L{2.5cm}L{2.35cm}L{3.35cm}@{}}
+\toprule
+\textbf{Funcionalidad} & \textbf{Asignación} & \textbf{Criterio técnico} \\
+\midrule
+SD, FAT/ext3 y catálogo & HPS (Linux) & Requisito obligatorio; evita driver SD \emph{bare metal}. \\
+Parseo WAV y metadatos & HPS (C) & Longitud variable sin tiempo real estricto. \\
+Remuestreo hacia \SI{48}{kHz} & HPS (Q32.32) & Aprovecha ARM a \SI{800}{MHz}; simplifica DSP FPGA. \\
+Cola FIFO y filtros FIR & FPGA (\texttt{audio\_proc}) & Requisito HDL obligatorio y aislamiento de \emph{jitter}. \\
+Volumen y 7 segmentos & Nios V + \texttt{audio\_proc} & ADC leído por Nios V; escalamiento y BCD en HW. \\
+Botones \texttt{KEY3..0} & FPGA PIO + Nios V & Requisito de interrupciones en \emph{bare metal}. \\
+Pantalla OLED SSD1306 & Nios V (PIO I2C) & No compite con el envío continuo de audio del HPS. \\
+Salida al códec WM8731 & FPGA (\texttt{audio\_proc.m0}) & Exige manejo de audio desde IP en FPGA. \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+% ==============================================================================
+\section{Diseño del Módulo de Hardware Personalizado (\texttt{audio\_proc})}
+% ==============================================================================
+
+\subsection{Arquitectura del SoC e Interconexión en Platform Designer}
+El sistema generado programáticamente mediante \texttt{build\_system.tcl} en Platform Designer~\cite{intel_qsys} integra el HPS ARM Cortex-A9, el núcleo RISC-V \texttt{intel\_niosv\_m} a \SI{50}{MHz} con su memoria \emph{on-chip} inicializable de \SI{256}{KB} (\texttt{ram.hex}), el buzón compartido de \SI{4}{KB} (\texttt{mailbox}), los periféricos de University Program (\texttt{audio}, \texttt{av\_config}, \texttt{adc})~\cite{fpgacademy_audio,fpgacademy_adc}, los PIOs de botones (\texttt{key\_pio}, IRQ~2) y OLED (\texttt{oled\_pio}), la consola \texttt{jtag\_uart} (IRQ~8)~\cite{intel_embedded_ip}, y el módulo personalizado \texttt{audio\_proc\_0} (Fig.~\ref{fig:soc_arch}). Tanto el Nios V/m como el puente Lightweight HPS-to-FPGA (\emph{base} \texttt{0xFF200000}) actúan como maestros sobre \texttt{audio\_proc\_0} y \texttt{mailbox}.
+
+\begin{figure*}[!t]
+\centering
+\resizebox{0.94\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=7mm and 11mm,
+    blk/.style={draw, rounded corners=2pt, fill=gray!8, align=center, font=\footnotesize, minimum height=9mm, minimum width=2.4cm},
+    custom/.style={draw=blue!70!black, thick, rounded corners=2pt, fill=blue!7, align=center, font=\footnotesize, minimum height=1.1cm, minimum width=2.9cm},
+    ext/.style={draw, dashed, rounded corners=2pt, fill=orange!6, align=center, font=\footnotesize, minimum height=8mm, minimum width=2.0cm},
+    arr/.style={-{Stealth[length=2mm]}, semithick}
+]
+    % HPS
+    \node[blk, fill=green!7, minimum width=2.7cm, minimum height=1.2cm] (hps) {\textbf{HPS (ARM Cortex-A9)}\\Linux mínimo · \texttt{reproductor}\\SD · WAV · Remuestreo Q32.32};
+    \node[ext, left=1.0cm of hps] (sd) {microSD\\(\texttt{.wav}, \texttt{.rbf})};
+
+    % FPGA box
+    \node[blk, right=1.8cm of hps, yshift=1.25cm] (mbx) {\textbf{Buzón (\texttt{0xFF210000})}\\RAM \SI{4}{KB} compartida};
+    \node[custom, below=1.0cm of mbx] (ap) {\textbf{\texttt{audio\_proc\_0} (\texttt{0xFF200000})}\\FIFO 4096$\times$32 · FIR 127 taps\\Volumen · Contador \texttt{MM:SS}};
+    \node[blk, right=1.6cm of mbx] (nv) {\textbf{Nios V/m (\emph{bare metal})}\\RAM \SI{256}{KB} (\texttt{ram.hex})\\IRQ · ADC · UI OLED};
+    \node[blk, right=1.8cm of ap] (ac) {\textbf{Audio Core (\texttt{0xFF203040})}\\+ \texttt{av\_config} (\SI{48}{kHz})};
+
+    \node[blk, above=7mm of nv, minimum width=2.3cm, minimum height=7mm] (key) {\texttt{key\_pio} (IRQ 2)};
+    \node[blk, right=1.1cm of key, minimum width=2.2cm, minimum height=7mm] (adc) {\texttt{adc} (\texttt{0xFF204000})};
+    \node[blk, right=1.1cm of nv, minimum width=2.2cm, minimum height=7mm] (oledpio) {\texttt{oled\_pio} (I2C)};
+
+    % Recuadro FPGA antes de colocar los perifericos externos
+    \node[draw=gray!70, dashed, inner sep=4.5mm, fit=(mbx)(ap)(nv)(ac)(key)(adc)(oledpio), label={[font=\scriptsize\bfseries, yshift=1mm]above:Sistema FPGA en Platform Designer (\texttt{reproductor\_soc})}] (fpga_box) {};
+
+    % Externos FPGA (colocados por fuera de fpga_box)
+    \node[ext, right=1.0cm of ac] (wm) {Códec WM8731\\LINE OUT};
+    \node[ext, below=1.0cm of ap, xshift=-1.4cm] (sw) {\texttt{SW[1:0]}};
+    \node[ext, below=1.0cm of ap, xshift=1.4cm] (hex) {\texttt{HEX5..HEX0}};
+    \node[ext, above=1.2cm of key] (keys) {\texttt{KEY[3:0]}};
+    \node[ext, above=1.2cm of adc] (pot) {Potenciómetro};
+    \node[ext, right=1.0cm of oledpio] (oled) {OLED SSD1306\\$128\times 64$\,px};
+
+    % Conexiones
+    \draw[arr] (sd) -- node[above, font=\scriptsize]{\texttt{SDIO}} (hps);
+    \draw[arr, <->] (hps.east) -- ++(5mm,0) |- node[pos=0.76, above, font=\scriptsize, fill=white, inner sep=1pt]{Puente LW} (mbx.west);
+    \draw[arr] (hps.east) -- ++(5mm,0) |- node[pos=0.76, below, font=\scriptsize, fill=white, inner sep=1pt]{Muestras} (ap.west);
+    \draw[arr, <->] (mbx) -- (nv);
+    \draw[arr] (nv.south west) -- ++(-4mm,-3mm) |- (ap.north east);
+    \draw[arr] (ap) -- node[above, font=\scriptsize, fill=white, inner sep=1pt]{Avalon-MM \texttt{m0}} (ac);
+    \draw[arr] (ac) -- (wm);
+    \draw[arr] (sw) -- (ap);
+    \draw[arr] (ap) -- (hex);
+    \draw[arr] (keys) -- (key);
+    \draw[arr] (key) -- node[right, font=\scriptsize]{IRQ} (nv);
+    \draw[arr] (pot) -- (adc);
+    \draw[arr] (adc) |- (nv);
+    \draw[arr, <->] (nv) -- (oledpio);
+    \draw[arr, <->] (oledpio) -- (oled);
+\end{tikzpicture}%
+}
+\caption{Diagrama de bloques general del SoC heterogéneo en la tarjeta DE1-SoC.}
+\label{fig:soc_arch}
+\end{figure*}
+
+\subsection{Microarquitectura Interna de \texttt{audio\_proc}}
+El módulo \texttt{audio\_proc} (Fig.~\ref{fig:ap_interno}) desacopla la escritura en ráfagas desde el HPS respecto al consumo continuo a \SI{48}{kHz} del Audio Core mediante cuatro subbloques síncronos en el dominio de \SI{50}{MHz}:
+\begin{itemize}
+    \item \textbf{Banco de registros y sincronizador:} Expone \num{14} registros Avalon-MM de \SI{32}{bits} con latencia fija de lectura de un ciclo y sincroniza los interruptores externos \texttt{coe\_sw[1:0]} mediante dos etapas de flip-flops para prevenir metaestabilidad.
+    \item \textbf{\texttt{audio\_proc\_fifo}:} Cola síncrona en RAM M10K de $4096 \times 32$~bits (\texttt{FIFO\_AW = 12}). Registra eventos de \texttt{OVERFLOW} al escribir con FIFO llena y de \texttt{UNDERRUN} al vaciarse mientras $\text{RUN}=1$.
+    \item \textbf{\texttt{audio\_proc\_fir}:} Motor DSP secuencial estéreo con dos memorias de historial circular (\texttt{hist\_l}, \texttt{hist\_r} de $128 \times 16$~bits), una memoria compartida de coeficientes (\texttt{coef\_mem} de $512 \times 16$~bits dividida en cuatro bancos de \num{128} posiciones inicializados mediante \texttt{audio\_proc\_coefs.vh} y reprogramables en caliente vía \texttt{COEF\_ADDR}/\texttt{COEF\_DATA}), dos multiplicadores de $16 \times 16$~bits y dos acumuladores de \SI{40}{bits}.
+    \item \textbf{Maestro Avalon-MM (\texttt{m0}) y temporización BCD:} Máquina de estados (\texttt{W\_IDLE}, \texttt{W\_RD}, \texttt{W\_BACKOFF}, \texttt{W\_WL}, \texttt{W\_WR}) que consulta \texttt{FIFOSPACE} (\texttt{0x4}) para adquirir créditos $\min(\text{WSLC}, \text{WSRC})$ y escribe atómicamente el par \texttt{LEFTDATA} (\texttt{0x8}) y \texttt{RIGHTDATA} (\texttt{0xC}), garantizando que un par iniciado nunca quede partido incluso ante un \texttt{FLUSH}. Cada muestra completada incrementa \texttt{PLAYED} y alimenta un divisor por \texttt{FS\_HZ} (\num{48000}) que actualiza los contadores BCD \texttt{MM:SS} en \texttt{HEX3..0} y el número de pista en \texttt{HEX5..4}.
+\end{itemize}
+
+\begin{figure}[!t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=6mm and 7.5mm,
+    sb/.style={draw, rounded corners=1.5pt, fill=blue!5, align=center, font=\scriptsize, minimum height=8mm},
+    arr/.style={-{Stealth[length=1.8mm]}, semithick}
+]
+    \node[sb, text width=2.0cm] (avs) {Esclavo\\Avalon-MM \texttt{s0}\\(\texttt{avs\_*})};
+    \node[sb, right=of avs, text width=2.2cm] (reg) {Registros\\\texttt{CTRL}, \texttt{VOLUME},\\\texttt{TRACK}, \texttt{COEF}};
+    \node[sb, below=of reg, text width=2.2cm] (fifo) {\texttt{audio\_proc\_fifo}\\$4096 \times 32$ bits\\(M10K)};
+    \node[sb, right=of fifo, text width=2.55cm] (fir) {\texttt{audio\_proc\_fir}\\Hist L/R ($128\times 16$)\\Coef ($512\times 16$)\\2$\times$MAC 40b + Vol};
+    \node[sb, above=of fir, text width=2.1cm] (sync) {Sincronizador\\2-FF \texttt{SW1..0}};
+    \node[sb, right=of fir, text width=2.1cm] (m0) {Maestro \texttt{m0}\\FSM Créditos\\\texttt{LEFT/RIGHT}};
+    \node[sb, below=of m0, text width=2.3cm] (bcd) {Divisor \texttt{FS\_HZ}\\BCD \texttt{MM:SS} +\\Decod. \texttt{HEX5..0}};
+
+    \draw[arr] (avs) -- (reg);
+    \draw[arr] (avs) |- node[near end, above, font=\tiny]{\texttt{DATA}} (fifo);
+    \draw[arr] (fifo) -- node[above, font=\tiny]{\texttt{pop}} (fir);
+    \draw[arr] (reg) -- (fir);
+    \draw[arr] (sync) -- (fir);
+    \draw[arr] (fir) -- node[above, font=\tiny]{\texttt{out\_l/r}} (m0);
+    \draw[arr] (m0) -- node[right, font=\tiny]{\texttt{sample\_done}} (bcd);
+    \draw[arr] (reg.south east) -- ++(0,-2mm) -| (bcd.north west);
+\end{tikzpicture}%
+}
+\caption{Diagrama de bloques interno del módulo \texttt{audio\_proc}.}
+\label{fig:ap_interno}
+\end{figure}
+
+\subsection{Justificación Aritmética del \emph{Datapath}}
+Las muestras de audio y los coeficientes se representan en complemento a dos con formato fraccionario Q1.15 en el rango $[-1,\, 1 - 2^{-15}]$. Para la suma de productos:
+\begin{equation}
+    y_{\text{raw}}[n] = \sum_{k=0}^{N_T-1} h_{\text{sel}}[k]\,x[n-k], \qquad N_T = 128,
+\end{equation}
+cada producto $h[k]\cdot x[n-k]$ tiene ancho de \SI{32}{bits} con signo en formato Q2.30 (cota máxima $2^{30}$). Al acumular $N_T = 128 = 2^7$ términos, el valor absoluto máximo teórico es $128 \cdot 2^{30} = 2^{37}$. El acumulador de \SI{40}{bits} con signo (\texttt{acc\_l}, \texttt{acc\_r}, rango $[-2^{39},\, 2^{39}-1]$) provee \SI{8}{bits} de guarda sobre Q2.30, haciendo matemáticamente imposible el desbordamiento interno. En la etapa \texttt{S\_SCALE}, antes del desplazamiento aritmético de \SI{15}{bits} a la derecha, se suma el término de redondeo simétrico $2^{14} = 16384$:
+\begin{equation}
+    y[n] = \operatorname{sat}_{16}\!\left(\left\lfloor \frac{y_{\text{raw}}[n] + 2^{14}}{2^{15}} \right\rfloor\right),
+\end{equation}
+evitando el sesgo negativo sistemático del truncamiento y recortando eventuales sobreoscilaciones cuando $\sum |h[k]| > 1$ (en los tres filtros diseñados $\sum |h[k]| < 2.1$). Finalmente, la etapa \texttt{S\_VOL} multiplica $y[n]$ por la ganancia sin signo \texttt{volume} (\texttt{0x8000} $= 1.0$), suma $2^{14}$ y aplica nuevamente $\operatorname{sat}_{16}$ en $[-32768, 32767]$.
+
+\subsection{Mapa de Memoria y Especificación de Registros}
+El mapa de memoria unificado del SoC (Tabla~\ref{tab:mmap}) comparte las mismas direcciones físicas en Nios V y en la ventana del puente Lightweight HPS-to-FPGA (\texttt{0xFF200000}). La Tabla~\ref{tab:regs_ap} detalla los \num{14} registros de \texttt{audio\_proc} y la Tabla~\ref{tab:ctrl_status} sus campos de control y estado.
+
+\begin{table}[!t]
+\centering
+\caption{Mapa de memoria unificado del SoC}
+\label{tab:mmap}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lllcl@{}}
+\toprule
+\textbf{Componente} & \textbf{Base} & \textbf{Tam.} & \textbf{Maestros} & \textbf{Función / IRQ} \\
+\midrule
+\texttt{ram} & \texttt{0x00000000} & \SI{256}{KB} & Nios V & Programa/datos (\texttt{ram.hex}) \\
+\texttt{cpu.dm\_agent} & \texttt{0x0A000000} & --- & Nios V & Módulo de depuración \\
+\texttt{audio\_proc\_0} & \texttt{0xFF200000} & \SI{64}{B} & Nios V, HPS & DSP, FIFO, volumen, 7 seg. \\
+\texttt{key\_pio} & \texttt{0xFF200050} & \SI{16}{B} & Nios V & \texttt{KEY3..0}, IRQ 2 \\
+\texttt{oled\_pio} & \texttt{0xFF200060} & \SI{16}{B} & Nios V & I2C OLED (\texttt{GPIO\_0[1:0]}) \\
+\texttt{jtag\_uart} & \texttt{0xFF201000} & \SI{8}{B} & Nios V & Consola, IRQ 8 \\
+\texttt{cpu.timer} & \texttt{0xFF202100} & \SI{16}{B} & Nios V & \texttt{mtime}, \texttt{mtimecmp} \\
+\texttt{av\_config} & \texttt{0xFF203000} & \SI{16}{B} & Nios V & Config. I2C WM8731 \\
+\texttt{audio} & \texttt{0xFF203040} & \SI{16}{B} & Nios V, \texttt{ap.m0} & Audio Core (\SI{48}{kHz}, 32b) \\
+\texttt{adc} & \texttt{0xFF204000} & \SI{32}{B} & Nios V & AD7928 CH0 (volumen) \\
+\texttt{mailbox} & \texttt{0xFF210000} & \SI{4}{KB} & Nios V, HPS & Buzón inter-procesador \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[!t]
+\centering
+\caption{Registros de \texttt{audio\_proc} (accesos de \SI{32}{bits})}
+\label{tab:regs_ap}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}llllL{3.5cm}@{}}
+\toprule
+\textbf{Offset} & \textbf{Nombre} & \textbf{Acc.} & \textbf{Reset} & \textbf{Descripción} \\
+\midrule
+\texttt{0x00} & \texttt{ID} & RO & \texttt{0x41554450} & Identificador ASCII \texttt{"AUDP"} \\
+\texttt{0x04} & \texttt{CTRL} & RW & \texttt{0x0100} & Control de operación y filtro \\
+\texttt{0x08} & \texttt{STATUS} & RO & --- & Estado FIFO, motor y \texttt{SW1..0} \\
+\texttt{0x0C} & \texttt{FIFO\_SPACE} & RO & \texttt{4096} & Posiciones libres en FIFO \\
+\texttt{0x10} & \texttt{DATA} & WO & --- & \texttt{[31:16]} L, \texttt{[15:0]} R PCM 16b \\
+\texttt{0x14} & \texttt{VOLUME} & RW & \texttt{0x8000} & Ganancia Q1.15 (\texttt{0x8000}=1,0) \\
+\texttt{0x18} & \texttt{PLAYED} & RO & \texttt{0} & Muestras escritas al Audio Core \\
+\texttt{0x1C} & \texttt{TIME} & RO & \texttt{0} & Tiempo BCD \texttt{MMSS} \\
+\texttt{0x20} & \texttt{TRACK} & RW & \texttt{0} & Pista en \texttt{HEX5..4} (0 apaga) \\
+\texttt{0x24} & \texttt{UNDERRUN} & RO & \texttt{0} & Eventos FIFO vacía con \texttt{RUN}=1 \\
+\texttt{0x28} & \texttt{COEF\_ADDR} & RW & \texttt{0} & \texttt{\{banco[1:0], tap[6:0]\}} \\
+\texttt{0x2C} & \texttt{COEF\_DATA} & WO & --- & Escribe Q1.15 y autoincrem. \\
+\texttt{0x30} & \texttt{OVERFLOW} & RO & \texttt{0} & Escrituras perdidas por llena \\
+\texttt{0x34} & \texttt{FIFO\_DEPTH} & RO & \texttt{4096} & Capacidad total de FIFO \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[!t]
+\centering
+\caption{Campos de bits de \texttt{CTRL} y \texttt{STATUS}}
+\label{tab:ctrl_status}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lcll@{}}
+\toprule
+\textbf{Registro} & \textbf{Bits} & \textbf{Campo} & \textbf{Función} \\
+\midrule
+\multirow{5}{*}{\texttt{CTRL}} & \texttt{0} & \texttt{RUN} & 1 = reproduce; 0 = pausa (retiene FIFO) \\
+ & \texttt{1} & \texttt{FLUSH} & W1: vacía FIFO y borra historial FIR \\
+ & \texttt{2} & \texttt{TIME\_CLR} & W1: limpia \texttt{PLAYED}, \texttt{TIME}, errores \\
+ & \texttt{3, 5:4} & \texttt{SEL\_SRC, FILTER} & 0 = usa \texttt{SW1..0}; 1 = usa \texttt{FILTER} \\
+ & \texttt{8} & \texttt{HEX\_EN} & 1 = habilita displays \texttt{HEX5..0} \\
+\midrule
+\multirow{4}{*}{\texttt{STATUS}} & \texttt{1:0} & \texttt{ACT\_FILTER} & Filtro activo (0: Bypass, 1: LPF, 2: HPF, 3: BPF) \\
+ & \texttt{3:2} & \texttt{FULL, EMPTY} & Banderas de FIFO llena / vacía \\
+ & \texttt{5:4} & \texttt{BUSY, RUN} & Motor FIR ocupado / estado \texttt{RUN} \\
+ & \texttt{9:8} & \texttt{SW\_SYNC} & Estado sincronizado de \texttt{SW1..0} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Diagramas de Tiempo de Interfaces y Pipeline}
+Las figuras~\ref{fig:timing_avs_fir} y~\ref{fig:timing_avm} muestran los diagramas de tiempo verificados del RTL: (a) transacciones de lectura/escritura del esclavo Avalon-MM \texttt{s0} junto con la secuencia temporal del motor FIR, y (b) el protocolo de maestro Avalon-MM \texttt{m0} con retención por \texttt{avm\_waitrequest}. En modo FIR activo, cada muestra tarda \num{135} ciclos (\SI{2.70}{\micro s} a \SI{50}{MHz}) frente a los \num{1041} ciclos disponibles entre muestras a \SI{48}{kHz} (\SI{13.0}{\percent} de ocupación).
+
+\begin{figure}[!t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikztimingtable}[timing/slope=0.1, timing/dslope=0.1, scale=0.88]
+\texttt{clk}           & 18{c} \\
+\texttt{avs\_write}    & 2L 2H 14L \\
+\texttt{avs\_read}     & 4L 2H 12L \\
+\texttt{avs\_address}  & 2U 2D{\tiny DATA} 2D{\tiny TIME} 12U \\
+\texttt{avs\_readdata} & 6U 2D{\tiny BCD} 10U \\
+\texttt{pop}           & 2L 2H 14L \\
+\texttt{u\_fir.state}  & 4D{\tiny IDLE} 2D{\tiny LOAD} 4D{\tiny MAC(0..127)} 2D{\tiny DRAIN} 2D{\tiny SCALE} 2D{\tiny VOL} 2D{\tiny OUT} \\
+\texttt{fir\_done}     & 16L 2H \\
+\extracode
+\tablerules
+\end{tikztimingtable}%
+}
+\caption{Diagrama de tiempo del esclavo Avalon-MM \texttt{s0} (escritura sin espera y lectura de 1 ciclo) y del pipeline FIR secuencial ($\approx 135$ ciclos totales en \texttt{MAC}).}
+\label{fig:timing_avs_fir}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikztimingtable}[timing/slope=0.1, timing/dslope=0.1, scale=0.88]
+\texttt{clk}             & 18{c} \\
+\texttt{avm\_read}       & 2L 4H 12L \\
+\texttt{avm\_write}      & 8L 8H 2L \\
+\texttt{avm\_waitrequest}& 4L 2H 4L 2H 6L \\
+\texttt{avm\_address}    & 2U 4D{\tiny 0x4} 2U 4D{\tiny 0x8(L)} 4D{\tiny 0xC(R)} 2U \\
+\texttt{avm\_readdata}   & 4U 2D{\tiny Cred} 12U \\
+\texttt{sample\_done}    & 16L 2H \\
+\extracode
+\tablerules
+\end{tikztimingtable}%
+}
+\caption{Diagrama de tiempo del maestro Avalon-MM \texttt{m0}: lectura de \texttt{FIFOSPACE} (\texttt{0x4}) y escritura atómica de \texttt{LEFTDATA} (\texttt{0x8}) y \texttt{RIGHTDATA} (\texttt{0xC}) respetando \texttt{avm\_waitrequest}.}
+\label{fig:timing_avm}
+\end{figure}
+
+% ==============================================================================
+\section{Arquitectura y Diseño de Software}
+% ==============================================================================
+
+\subsection{Plano de Datos en HPS y Plano de Control en Nios V/m}
+El software se divide en dos programas independientes desacoplados por hardware:
+\begin{itemize}
+    \item \textbf{\texttt{reproductor} (HPS, ARM Cortex-A9):} Compilado como binario estático Linux (\texttt{sw/src/main\_hps.c}). Mapea la ventana Lightweight (\texttt{0xFF200000}) mediante \texttt{open("/dev/mem")} y \texttt{mmap()}, explora \texttt{/home/root/musica}, decodifica cabeceras WAV y convierte cualquier tasa válida ($8$--\SI{48}{kHz}, mono o estéreo) a flujo estéreo de \SI{48}{kHz} alimentando \texttt{audio\_proc} mediante la interfaz abstracta \texttt{audio\_out\_t}.
+    \item \textbf{\texttt{control} (Nios V/m, \emph{bare metal}):} Residente en \texttt{ram.hex} dentro del \emph{bitstream} (\texttt{sw/niosv/control/main.c}). Registra la ISR \texttt{key\_isr} de \texttt{KEY3..0} con \texttt{alt\_ic\_isr\_register}, muestrea el canal \texttt{CH0} del ADC en auto-actualización para escribir \texttt{VOLUME}, actualiza la pantalla OLED SSD1306 por I2C en colector abierto y reporta telemetría y latencia por \texttt{jtag\_uart} sin bloquearse cuando no hay host conectado (verificando el bit de actividad \texttt{AC} tras \SI{20}{ms}).
+\end{itemize}
+
+Todos los accesos a periféricos desde C en el Nios V utilizan aritmética de punteros directa vía la macro \texttt{REG(base, off)} sobre las direcciones de \texttt{system.h}, sin invocar macros \texttt{IOWR}/\texttt{IORD} ni bibliotecas HAL adicionales.
+
+\subsection{Módulos, APIs Públicas y Máquina de Estados}
+La Tabla~\ref{tab:apis} resume la arquitectura modular del software y sus interfaces públicas, probadas en host antes de integrarse en placa. La Fig.~\ref{fig:fsm_player} muestra la máquina de estados del reproductor (\texttt{player.c}).
+
+\begin{table}[!t]
+\centering
+\caption{Resumen de módulos e interfaces públicas de software}
+\label{tab:apis}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}llL{4.3cm}@{}}
+\toprule
+\textbf{Módulo} & \textbf{Funciones / Tipos clave} & \textbf{Responsabilidad} \\
+\midrule
+\texttt{wav} & \texttt{wav\_parse}, \texttt{wav\_probe}, \texttt{wav\_info\_t} & Valida RIFF/WAVE PCM \SI{16}{b} (1--2 ch, 8--\SI{48}{kHz}); extrae \texttt{INAM}, \texttt{IART}, \texttt{IPRD}. \\
+\texttt{catalog} & \texttt{catalog\_load}, \texttt{catalog\_t} & Ordena hasta \num{64} pistas \texttt{.wav}; omite ocultos y cuenta inválidos. \\
+\texttt{resampler} & \texttt{rs\_init}, \texttt{rs\_process}, \texttt{rs\_pack} & Interpolador lineal Q32.32 por bloques hacia \SI{48}{kHz} estéreo. \\
+\texttt{mailbox} & \texttt{mbx\_push\_cmd}, \texttt{mbx\_pop\_cmd}, \texttt{mbx\_publish}, \texttt{mbx\_read\_status} & Cola circular SPSC (\num{16} comandos) + estado protegido por \texttt{seq} par/impar. \\
+\texttt{player} & \texttt{player\_init}, \texttt{player\_command}, \texttt{player\_poll}, \texttt{audio\_out\_t} & Máquina de estados; espera vaciado de FIFO antes de cambiar de pista. \\
+\texttt{texto} & \texttt{texto\_ascii} & Translitera UTF-8/Latin-1 a ASCII imprimible (\texttt{0x20--0x7E}). \\
+\texttt{oled} / \texttt{ui} & \texttt{oled\_init}, \texttt{oled\_page}, \texttt{ui\_render} & I2C \emph{bit-banging} ($\approx\SI{160}{kHz}$) y composición incremental en \num{8} páginas. \\
+\texttt{consola} & \texttt{con\_printf} & JTAG UART directa no bloqueante para arranque autónomo sin PC. \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\resizebox{0.92\columnwidth}{!}{%
+\begin{tikzpicture}[
+    ->, >=Stealth, shorten >=1pt, auto, node distance=2.7cm,
+    every state/.style={draw, fill=blue!5, font=\footnotesize, minimum size=1.45cm, align=center}
+]
+    \node[state, initial, initial text={}] (S) {Detenido};
+    \node[state, right=of S] (P) {Reproduciendo};
+    \node[state, below=1.5cm of P] (A) {Pausado};
+
+    \path
+        (S) edge[bend left=18] node[above, font=\scriptsize]{\texttt{PLAY\_PAUSE}} (P)
+        (P) edge[bend left=18] node[below, font=\scriptsize]{\texttt{STOP} / Fin lista} (S)
+        (P) edge[bend left=18] node[right, font=\scriptsize]{\texttt{PLAY\_PAUSE}} (A)
+        (A) edge[bend left=18] node[left, font=\scriptsize]{\texttt{PLAY\_PAUSE}} (P)
+        (A) edge[bend left=18] node[below left, font=\scriptsize]{\texttt{STOP}} (S)
+        (P) edge[loop above] node[above, font=\scriptsize]{\texttt{NEXT / PREV / Fin pista}} (P);
+\end{tikzpicture}%
+}
+\caption{Máquina de estados del reproductor implementada en \texttt{player.c}.}
+\label{fig:fsm_player}
+\end{figure}
+
+\subsection{Protocolo de Buzón Sin Bloqueos y Pantalla OLED}
+La estructura \texttt{mailbox\_t} (\SI{304}{B} en la RAM compartida de \texttt{0xFF210000}) solo usa campos de \SI{32}{bits} y cadenas ASCII, asegurando compatibilidad \emph{little-endian} idéntica entre ARM y RISC-V. El Nios V es único escritor de \texttt{cmd\_head} y \texttt{cmd[]}, mientras el HPS es único escritor de \texttt{cmd\_tail}, \texttt{heartbeat} y el bloque de estado. Para evitar lecturas desgarradas (\emph{torn reads}), el HPS incrementa \texttt{seq} a un valor impar antes de escribir el estado y nuevamente a par al concluir; el Nios V descarta cualquier lectura cuyo \texttt{seq} inicial sea impar o difiera del \texttt{seq} final.
+
+La pantalla OLED SSD1306 (\num{128}$\times$\num{64}~px, \num{8} páginas de \num{21} columnas) recompone el \emph{framebuffer} cada \SI{40}{ms}, desplaza títulos largos cada \SI{300}{ms} y transmite como máximo \emph{una página sucia por iteración} (\SI{\approx 7}{ms}), garantizando que el envío I2C nunca retrase el despacho de botones.
+
+\subsection{Requisitos de Software y Lista de Chequeo}
+La Tabla~\ref{tab:req_sw} sintetiza la verificación de cumplimiento frente a los requisitos de la especificación y las directrices del profesor.
+
+\begin{table}[!t]
+\centering
+\caption{Lista de chequeo de cumplimiento de requisitos de software}
+\label{tab:req_sw}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}L{2.9cm}L{3.7cm}c@{}}
+\toprule
+\textbf{Requisito} & \textbf{Evidencia de cumplimiento} & \textbf{Estado} \\
+\midrule
+$\ge 10$ pistas WAV en SD (\SI{8}{kHz}, \SI{16}{kHz}, \SI{44.1}{kHz}) & \texttt{catalog} (64 máx.) + \texttt{wav} + \texttt{resampler}; 39 pruebas unitarias en PC. & \checkmark \\
+Metadatos y navegación continua & \texttt{INAM/IART/IPRD} + \texttt{texto\_ascii}; 29 pruebas (\texttt{player}+\texttt{texto}). & \checkmark \\
+Controles físicos por interrupción & \texttt{key\_isr} en \texttt{KEY3..0} vía \texttt{alt\_ic\_isr\_register} (IRQ 2). & \checkmark \\
+Visualización externa + volumen ADC & \texttt{ui\_render} (14 pruebas) + OLED I2C + ADC \texttt{CH0} a \texttt{VOLUME}. & \checkmark \\
+SO mínimo, punteros directos sin \texttt{IOWR}/\texttt{IORD} & \texttt{mmap(/dev/mem)} en HPS; \texttt{REG()} directo en Nios V; único \texttt{alt\_*} en IRQ. & \checkmark \\
+Inicio $< \SI{10}{s}$, botón $< \SI{200}{ms}$, cambio $< \SI{2}{s}$ & Arranque medido $\approx\SI{4.6}{s}$; cambio de pista \SI{0.2}{ms} en simulación. & \checkmark \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+% ==============================================================================
+\section{Herramientas de Ingeniería, Modelos y Automatización}
+% ==============================================================================
+
+\subsection{Ecosistema de Herramientas EDA}
+El proyecto emplea Intel Quartus Prime Lite 25.1std para síntesis, emplazamiento, estimación de potencia (\texttt{quartus\_pow}) y generación de \emph{bitstream} comprimido (\texttt{quartus\_cpf}); Platform Designer (\texttt{qsys-script} y \texttt{qsys-generate}) para el ensamblado reproducible del SoC; Icarus Verilog y Questa Sim para simulación RTL; la cadena Nios V (\texttt{niosv-bsp}, \texttt{niosv-app}, \texttt{riscv32-unknown-elf-gcc}) para el firmware \emph{bare metal}; \texttt{arm-linux-gnueabihf-gcc} para compilación estática ARM; y \texttt{ffmpeg} junto con \texttt{mkimage} para la generación de contenido WAV y el script de arranque de U-Boot.
+
+\subsection{Modelos Matemáticos y Scripts Desarrollados por el Equipo}
+\begin{enumerate}
+    \item \textbf{Diseño y cuantización de filtros (\texttt{tools/filters.py}):} Sintetiza tres filtros FIR de fase lineal Tipo~I con $N_{\text{taps}} = 127$ (orden par para admitir pasa-altos) y ventana de Hamming a $f_s = \SI{48}{kHz}$: pasa-bajos ($f_c = \SI{1}{kHz}$), pasa-altos ($f_c = \SI{2}{kHz}$) y pasa-banda ($300$--\SI{3400}{Hz}). Cuantiza mediante $h_q[n] = \operatorname{clip}(\operatorname{round}(h[n]\cdot 2^{15}), -32768, 32767)$ y genera automáticamente el archivo Verilog \texttt{audio\_proc\_coefs.vh} y las gráficas de respuesta en frecuencia.
+    \item \textbf{Modelo bit-exacto y análisis FFT (\texttt{tools/gen\_vectors.py}, \texttt{tools/check\_sim.py}):} Reproduce en enteros de 64 bits la convolución, el redondeo $+2^{14}$, el volumen y la saturación \texttt{sat16} para generar nueve vectores de estímulo/referencia (\texttt{stim\_0..8.hex}, \texttt{exp\_0..8.hex}). Tras la simulación, \texttt{check\_sim.py} verifica igualdad palabra por palabra y aplica FFT con ventana de Hann para graficar los espectros de entrada y salida.
+    \item \textbf{Remuestreador lineal Q32.32 (\texttt{sw/src/resampler.c}):} Convierte cualquier tasa $f_{\text{in}} \in [8000, 48000]\text{ Hz}$ a $f_{\text{out}} = \SI{48000}{Hz}$ sin punto flotante usando paso $\Delta = \lfloor (f_{\text{in}}\cdot 2^{32})/f_{\text{out}} \rfloor$ e interpolación entera:
+    \begin{equation}
+        y = s_0 + \left\lfloor \frac{(s_1 - s_0)\cdot (\text{pos} \gg 16)}{2^{16}} \right\rfloor.
+    \end{equation}
+    \item \textbf{Curva cuadrática de volumen (\texttt{sw/niosv/control/main.c}):} Transforma la lectura de \SI{12}{bits} del ADC ($v \in [0, 4095]$) en ganancia Q1.15 según:
+    \begin{equation}
+        G(v) = \min\!\left(\left\lfloor \frac{v^2}{512} \right\rfloor,\, \text{0x8000}\right),
+    \end{equation}
+    brindando mayor sensibilidad perceptual en niveles bajos y ganancia máxima \texttt{0x7FF0} ($0.9995$) sin saturar.
+    \item \textbf{Empaquetador ELF $\to$ HEX y flujo rápido (\texttt{tools/elf2hex.py}, \texttt{fpga/scripts/build\_fpga.sh}):} Extrae exclusivamente los segmentos \texttt{PT\_LOAD} del ejecutable RISC-V para escribir palabras de \SI{32}{bits} en \texttt{ram.hex} y permite inyectar cambios de firmware en el \texttt{.sof} sin re-sintetizar mediante \texttt{quartus\_cdb --update\_mif}.
+    \item \textbf{Aprovisionamiento autónomo (\texttt{tools/preparar\_canciones.sh}, \texttt{tools/preparar\_sd.sh}):} Transcodifica pistas con metadatos \texttt{LIST/INFO} a \SI{44.1}{kHz}, \SI{16}{kHz} y \SI{8}{kHz}, compila \texttt{u-boot.scr}, instala \texttt{/etc/init.d/reproductor} y desactiva servicios de red, SSH y servidor web que demoran el inicio.
+\end{enumerate}
+
+% ==============================================================================
+\section{Verificación, Análisis de Recursos y Resultados}
+% ==============================================================================
+
+\subsection{Verificación Pre-integración del Módulo Personalizado}
+Antes de integrar \texttt{audio\_proc} al SoC, el banco de pruebas \texttt{tb\_audio\_proc.v} (ejecutado en Icarus Verilog y Questa Sim) ejercitó el módulo exclusivamente a través de su puerto Avalon-MM esclavo, simulando contrapresión del Audio Core con \texttt{avm\_waitrequest} pseudoaleatorio y FIFOs de salida acotadas. Los \num{9} escenarios cubiertos (Tabla~\ref{tab:casos_sim}) totalizaron \num{90} verificaciones con \num{0} fallos, \num{0} violaciones de protocolo Avalon-MM y coincidencia bit-exacta en todas las \num{9216} muestras ($9 \times 1024$). Adicionalmente, una prueba negativa eliminando el término de redondeo $+2^{14}$ provocó fallos en \num{8} de los \num{9} casos, confirmando la sensibilidad del banco de pruebas. Las figuras~\ref{fig:filtros_resp} y~\ref{fig:verif_espectro} ilustran respectivamente la respuesta en frecuencia diseñada y los espectros capturados directamente desde la simulación RTL.
+
+\begin{table}[!t]
+\centering
+\caption{Casos de prueba de verificación aislada de \texttt{audio\_proc}}
+\label{tab:casos_sim}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}clL{4.8cm}@{}}
+\toprule
+\textbf{Caso} & \textbf{Escenario} & \textbf{Aspecto verificado} \\
+\midrule
+--- & Reset, FIFO, 7 seg., SW & \texttt{ID}, \texttt{OVERFLOW=6}, \texttt{FLUSH}, BCD \texttt{MM:SS}, \texttt{TRACK} en \texttt{HEX5..4} \\
+0 & Bypass, vol. 1,0 & Salida idéntica bit a bit a entrada \\
+1--3 & LPF / HPF / BPF & Atenuación espectral y bit-exactitud ($1024$ muestras c/u) \\
+4 & LPF, vol. 0,5 & Escalamiento fraccionario en \texttt{S\_VOL} \\
+5--6 & Saturación (\texttt{0xFFFF} / LPF) & Recorte \texttt{sat16} (\num{1526} muestras saturadas en caso 5) \\
+7 & HPF por \texttt{SW1..0} & Selección directa por hardware con \texttt{SEL\_SRC=0} \\
+8 & Banco 3 reprogramado & Escritura de coeficientes por \texttt{COEF\_ADDR}/\texttt{COEF\_DATA} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{../img/filtros_respuesta.png}
+\caption{Respuesta en frecuencia de los tres filtros FIR cuantizados en formato Q1.15 (\num{127} \emph{taps}, ventana Hamming, $f_s = \SI{48}{kHz}$).}
+\label{fig:filtros_resp}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{../img/verificacion_filtros.png}
+\caption{Espectros de entrada (tonos a \SI{200}{Hz}, \SI{1}{kHz}, \SI{6}{kHz} y \SI{12}{kHz}) y salida capturados en la simulación RTL de \texttt{audio\_proc}.}
+\label{fig:verif_espectro}
+\end{figure}
+
+\subsection{Pruebas de Software y Desempeño Medido en Placa}
+En host (\texttt{make -C sw test}), los siete módulos desacoplados del hardware superaron \num{87} aserciones unitarias (\num{19} en \texttt{wav}, \num{11} en \texttt{catalog}, \num{9} en \texttt{resampler}, \num{5} en \texttt{mailbox}, \num{21} en \texttt{player}, \num{8} en \texttt{texto} y \num{14} en \texttt{ui}).
+
+Sobre la tarjeta DE1-SoC se midió el tiempo de arranque autónomo completo por consola serie a lo largo de cuatro reinicios en frío (Tabla~\ref{tab:arranque}). El tiempo total desde el inicio de U-Boot hasta que el reproductor inicia la interfaz y queda operativo promedia \SI{4.54}{s}, cumpliendo con holgura el límite de \SI{10}{s}.
+
+\begin{table}[!t]
+\centering
+\caption{Tiempos de arranque autónomo medidos en la DE1-SoC}
+\label{tab:arranque}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Fase medida} & \textbf{Arr. 1} & \textbf{Arr. 2} & \textbf{Arr. 3} & \textbf{Arr. 4} \\
+\midrule
+U-Boot: lectura \texttt{reproductor.rbf} (\SI{2.90}{MB}) & \SI{0.982}{s} & \SI{0.981}{s} & \SI{0.982}{s} & \SI{0.981}{s} \\
+U-Boot: lectura \texttt{zImage} (\SI{3.81}{MB}) & \SI{1.284}{s} & \SI{1.284}{s} & \SI{1.284}{s} & \SI{1.284}{s} \\
+Kernel $\to$ \texttt{reproductor} listo (\texttt{/proc/uptime}) & \SI{2.25}{s} & \SI{2.30}{s} & \SI{2.27}{s} & \SI{2.26}{s} \\
+\midrule
+\textbf{Total acumulado medido} & \textbf{\SI{4.52}{s}} & \textbf{\SI{4.57}{s}} & \textbf{\SI{4.54}{s}} & \textbf{\SI{4.53}{s}} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Utilización de Recursos, Consumo de Potencia y Análisis}
+Las tablas~\ref{tab:recursos} y~\ref{tab:potencia} presentan los resultados exactos de síntesis y emplazamiento de Quartus Prime Lite 25.1std (\texttt{reproductor.fit.summary}, \texttt{reproductor.fit.rpt} y \texttt{reproductor.sta.rpt}) junto con la estimación térmica mediante PowerPlay Power Analyzer (\texttt{reproductor.pow.summary} y \texttt{reproductor.pow.rpt}).
+
+\begin{table}[!t]
+\centering
+\caption{Utilización de recursos en Cyclone V \texttt{5CSEMA5F31C6}}
+\label{tab:recursos}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Recurso} & \textbf{SoC Completo} & \textbf{\texttt{audio\_proc\_0}} & \textbf{Disponible} \\
+\midrule
+ALMs utilizados & \num{4212} (\SI{13}{\percent}) & \num{511.8} (\SI{1.6}{\percent}) & \num{32070} \\
+Registros dedicados (+I/O) & \num{5650} (\num{5424}+\num{226}) & \num{672} dedicados & \num{128280} \\
+Bits de memoria embebida & \num{2292736} (\SI{56}{\percent}) & \num{143360} (\SI{3.5}{\percent}) & \num{4065280} \\
+Bloques RAM M10K & \num{286} (\SI{72}{\percent}) & \num{18} (\SI{4.5}{\percent}) & \num{397} \\
+Bloques DSP & \num{6} (\SI{7}{\percent}) & \num{6} (\SI{6.9}{\percent}) & \num{87} \\
+$F_{\max}$ dominio \SI{50}{MHz} & \SI{77.72}{MHz} ($+7.133$\,ns) & --- & $\ge \SI{50.0}{MHz}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[!t]
+\centering
+\caption{Estimación de consumo de potencia (PowerPlay Power Analyzer)}
+\label{tab:potencia}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lc@{}}
+\toprule
+\textbf{Componente de potencia (\texttt{reproductor.pow.summary})} & \textbf{Disipación térmica} \\
+\midrule
+Potencia térmica total & \SI{718.91}{mW} \\
+Potencia dinámica térmica del núcleo & \SI{228.03}{mW} \\
+\quad --- Aporte \texttt{ram} Nios V (\SI{256}{KB}, 256 M10K) & \SI{54.86}{mW} \\
+\quad --- Aporte \texttt{cpu} (Nios V/m + debug) & \SI{13.95}{mW} \\
+\quad --- Aporte \texttt{audio\_proc\_0} (\texttt{u\_fir} \SI{7.52}{mW} + \texttt{u\_fifo} \SI{2.71}{mW}) & \SI{11.82}{mW} \\
+Potencia estática térmica del núcleo & \SI{419.59}{mW} \\
+Potencia térmica de I/O & \SI{71.29}{mW} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Las cifras de utilización y potencia reflejan directamente el impacto de la partición HW/SW adoptada: el sistema completo ocupa apenas \SI{13}{\percent} de la lógica (\num{4212} ALMs) y alcanza $F_{\max} = \SI{77.72}{MHz}$ con holgura positiva de \SI{7.133}{ns} sobre el reloj de \SI{50}{MHz}. Dentro de \texttt{audio\_proc\_0} (\num{511.8} ALMs, \num{18} M10K), el núcleo \texttt{u\_fir} consume \num{204.5} ALMs, \num{2} M10K y los únicos \num{6} bloques DSP del sistema (\SI{7}{\percent} del dispositivo: \num{2} para los multiplicadores MAC estéreo y \num{4} para el escalamiento de volumen $16\times 33$~bits), con una disipación dinámica de solo \SI{7.52}{mW} (\SI{11.82}{mW} para todo \texttt{audio\_proc\_0}). En contraste, la RAM \emph{on-chip} de \SI{256}{KB} del Nios V/m concentra \num{256} de los \num{286} bloques M10K (\SI{89.5}{\percent} de la memoria usada; el binario \texttt{control} ocupa \SI{117656}{B}, \SI{44.9}{\percent}) y \SI{54.86}{mW} de potencia dinámica, mientras que el núcleo \texttt{cpu} y \texttt{mm\_interconnect\_0} consumen conjuntamente el \SI{70.7}{\percent} de los ALMs (\num{1842.4} y \num{1134.3} ALMs). Esto valida cuantitativamente el descarte de un \emph{framebuffer} VGA en FPGA frente a la pantalla OLED I2C y la delegación del manejo de archivos y remuestreo al HPS con memoria DDR3.
+
+% ==============================================================================
+\section{Conclusiones}
+% ==============================================================================
+Se diseñó, implementó y verificó integralmente un reproductor de audio digital autónomo mediante co-diseño hardware/software sobre la plataforma DE1-SoC. La separación en plano de datos (HPS ARM Cortex-A9 con Linux mínimo), plano de control (Nios V/m RISC-V en \emph{bare metal}) y acelerador personalizado (\texttt{audio\_proc} en HDL) permitió satisfacer simultáneamente las restricciones de tiempo real, programación directa sin HAL y manejo de archivos en microSD. El motor FIR secuencial en Q1.15 procesa tres filtros de \num{127} \emph{taps} con apenas \SI{13}{\percent} del presupuesto de ciclos por muestra, \num{6} bloques DSP (\SI{7}{\percent} de la FPGA), \SI{11.82}{mW} dinámicos en \texttt{audio\_proc\_0} y respuesta ante cambios de filtro en \SI{20.83}{\micro s}. Tanto la verificación aislada del IP (\num{90} aserciones bit-exactas) como las pruebas unitarias de software (\num{87} casos) y las mediciones de arranque autónomo en placa ($\approx\SI{4.54}{s}$) demuestran la robustez y reproducibilidad de la arquitectura propuesta.
+
+\bibliographystyle{IEEEtran}
+\bibliography{referencias}
+
+\end{document}
