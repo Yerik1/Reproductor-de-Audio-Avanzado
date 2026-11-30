@@ -19,6 +19,8 @@ fpga/quartus/reproductor_soc.qsys
 fpga/quartus/*.sopcinfo
 fpga/quartus/logs/
 fpga/quartus/ram.hex
+fpga/quartus/hps_isw_handoff/
+fpga/quartus/hps_sdram_p0_summary.csv
 *.qpf.bak
 
 # Simulacion
@@ -43,3 +45,17 @@ sd_prueba/
 # Python
 __pycache__/
 *.pyc
+
+# Especificacion local fuera de control de versiones
+SPECSP2.md
+
+# Paper LaTeX (conservar .tex, .bib, Makefile y .pdf)
+docs/paper/*.aux
+docs/paper/*.bbl
+docs/paper/*.blg
+docs/paper/*.fdb_latexmk
+docs/paper/*.fls
+docs/paper/*.log
+docs/paper/*.out
+docs/paper/*.synctex.gz
+docs/paper/*.toc

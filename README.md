@@ -6,12 +6,13 @@ Proyecto II de CE-1113 Sistemas Empotrados, Instituto Tecnológico de Costa Rica
 - **Nios V/m:** en bare metal, atiende los botones por interrupción, el volumen y una pantalla OLED por I2C.
 - **Arranque:** la placa arranca sola desde la microSD en unos 7 s.
 
-**Equipo:** Yerik, Emmanuel, Gabriel y Sergio · **Flujo de trabajo:** [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) · **Planificación:** [issues del repositorio](https://github.com/Yerik1/Reproductor-de-Audio-Avanzado/issues)
+**Equipo:** Gabriel Bolaños Barboza, Yerik Chaves Serrano, Emmanuel Esquivel Chavarría y Sergio Marín Zuñiga · **Flujo de trabajo:** [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) · **Planificación:** [Issues](https://github.com/Yerik1/Reproductor-de-Audio-Avanzado/issues) · [Projects](https://github.com/Yerik1/Reproductor-de-Audio-Avanzado/projects) · **Paper técnico:** [Artículo IEEE (PDF)](docs/paper/paper_reproductor_audio.pdf)
 
 ## Documentación
 
 | Documento | Contenido |
 |---|---|
+| [Artículo técnico IEEE (PDF)](docs/paper/paper_reproductor_audio.pdf) | Síntesis formal en formato IEEE del diseño, metodología, módulo propio, software, herramientas y resultados (`docs/paper/main.tex`) |
 | [Metodología de diseño](docs/metodologia.md) | Análisis, investigación, propuestas comparadas y justificación del co-diseño |
 | [Arquitectura y partición](docs/arquitectura.md) | Qué va en hardware y qué en software, y por qué |
 | [Diseño de software](docs/diseno-software.md) | Programas, API de los módulos, máquina de estados, buzón, pantalla, arranque, restricciones del profesor |
@@ -66,23 +67,37 @@ flowchart LR
 
 ### Mapa de memoria e interfaz del módulo propio
 
-| Componente | Dirección | Uso |
-|---|---|---|
-| `ram` | `0x00000000` | Programa del Nios V (256 KB, inicializada en el bitstream) |
-| `audio_proc_0` | `0xFF200000` | Módulo propio: 14 registros de 32 bits |
-| `key_pio` | `0xFF200050` | KEY3..KEY0 con IRQ 2 |
-| `oled_pio` | `0xFF200060` | I2C de la pantalla |
-| `jtag_uart` | `0xFF201000` | Consola del Nios V |
-| `audio` | `0xFF203040` | Audio Core (lo escribe `audio_proc`) |
-| `adc` | `0xFF204000` | Potenciómetro en CH0 |
-| `mailbox` | `0xFF210000` | Buzón HPS ↔ Nios V |
+| Componente | Dirección | Tamaño | Maestros | Función |
+|---|---|---|---|---|
+| `ram` | `0x00000000` | 256 KB | Nios V | Programa del Nios V (inicializada en el bitstream con `ram.hex`) |
+| `cpu.dm_agent` | `0x0A000000` | — | Nios V | Módulo de depuración JTAG del Nios V |
+| `audio_proc_0` | `0xFF200000` | 64 B | Nios V, HPS | Módulo propio: FIFO 4096×32, filtros FIR, volumen, `TIME` y 7 segmentos |
+| `key_pio` | `0xFF200050` | 16 B | Nios V | KEY3..KEY0 con IRQ 2 |
+| `oled_pio` | `0xFF200060` | 16 B | Nios V | I2C en colector abierto para la pantalla OLED (`GPIO_0[1:0]`) |
+| `jtag_uart` | `0xFF201000` | 8 B | Nios V | Consola del Nios V (IRQ 8) |
+| `cpu.timer_sw_agent` | `0xFF202100` | 16 B | Nios V | `mtime`, `mtimecmp` y `msip` |
+| `av_config` | `0xFF203000` | 16 B | Nios V | Configuración I2C del códec WM8731 (48 kHz, 32 bits) |
+| `audio` | `0xFF203040` | 16 B | Nios V, `audio_proc_0.m0` | Audio Core (modo memory-mapped) |
+| `adc` | `0xFF204000` | 32 B | Nios V | Controlador ADC AD7928 (potenciómetro en CH0) |
+| `mailbox` | `0xFF210000` | 4 KB | Nios V, HPS | Buzón compartido HPS ↔ Nios V |
 
 El HPS ve `audio_proc_0` y `mailbox` en los offsets `0x00000` y `0x10000` del puente LW (`0xFF200000`).
 
-Registros de `audio_proc`:
-- `ID`, `CTRL`, `STATUS`, `FIFO_SPACE`, `DATA` y `VOLUME`.
-- `PLAYED`, `TIME`, `TRACK`, `UNDERRUN` y `OVERFLOW`.
-- `COEF_ADDR`, `COEF_DATA` y `FIFO_DEPTH`.
+**Interfaces de `audio_proc`:** esclavo Avalon-MM `s0` de 32 bits (latencia de lectura de 1 ciclo, sin `waitrequest`), maestro Avalon-MM `m0` con `waitrequest` hacia el Audio Core, entrada conduit `coe_sw[1:0]` (sincronizada con 2 flip-flops) y salidas conduit activas en bajo `coe_hex0..coe_hex5`.
+
+| Offset | Registro | Acceso | Descripción resumida |
+|---|---|---|---|
+| `0x00` | `ID` | RO | Identificador fijo `0x41554450` (`"AUDP"`) |
+| `0x04` | `CTRL` | RW | `[0] RUN`, `[1] FLUSH`, `[2] TIME_CLR`, `[3] SEL_SRC`, `[5:4] FILTER`, `[8] HEX_EN` |
+| `0x08` | `STATUS` | RO | `[1:0]` filtro activo, `[2]` FIFO vacía, `[3]` llena, `[4] RUN`, `[5]` ocupado, `[9:8] SW` |
+| `0x0C` | `FIFO_SPACE` | RO | Posiciones libres en la FIFO (`0..4096`) |
+| `0x10` | `DATA` | WO | Muestra estéreo PCM 16 bits: `[31:16]` izquierda, `[15:0]` derecha |
+| `0x14` | `VOLUME` | RW | Ganancia Q1.15 sin signo (`0x8000` = 1,0) |
+| `0x18` / `0x1C` | `PLAYED` / `TIME` | RO | Muestras escritas en el Audio Core / tiempo BCD `MMSS` |
+| `0x20` | `TRACK` | RW | Número de pista en `HEX5..4` (`0` apaga ambos) |
+| `0x24` / `0x30` | `UNDERRUN` / `OVERFLOW` | RO | Contadores de subdesbordamiento y desbordamiento de FIFO |
+| `0x28` / `0x2C` | `COEF_ADDR` / `COEF_DATA` | RW / WO | Programación en caliente Q1.15 (`{banco[1:0], tap[6:0]}`) con autoincremento |
+| `0x34` | `FIFO_DEPTH` | RO | Profundidad de la FIFO (`4096`) |
 
 El detalle de bits está en [docs/mapa-registros.md](docs/mapa-registros.md) y el comportamiento en [docs/hardware-audio-proc.md](docs/hardware-audio-proc.md).
 
@@ -111,6 +126,13 @@ Pasa-bajos 1 kHz, pasa-altos 2 kHz y pasa-banda 300–3400 Hz: FIR de 127 taps e
 ### Una muestra en `audio_proc`
 
 ![Diagrama de tiempo de una muestra](docs/img/tiempo_muestra.png)
+
+### Demostración en placa (capturas y video)
+
+> Espacio reservado para adjuntar las fotografías del montaje y el enlace al video de la demostración funcional cuando el equipo los comparta:
+> - **Montaje completo en la DE1-SoC (OLED, potenciómetro, 7 segmentos y audio):** `docs/img/placa_montaje.jpg` *(por adjuntar)*
+> - **Pantalla OLED y displays `HEX5..0` durante la reproducción:** `docs/img/placa_oled_7seg.jpg` *(por adjuntar)*
+> - **Video demostrativo (arranque autónomo, controles, filtros y volumen):** *(enlace pendiente de compartir)*
 
 ## Entorno de desarrollo
 
@@ -156,6 +178,14 @@ python3 tools/reporte_fpga.py fpga/quartus/output_files   # tablas de recursos, 
 - **Todo junto:** `bash fpga/scripts/build_fpga.sh todo` ejecuta `sistema`, `control hex`, `compilar`, `rbf` y `programar`.
 - **Depurar el Nios V sin recompilar la FPGA:** `bash sw/niosv/build.sh control descargar`.
 
+## Compilar el artículo IEEE
+
+Requiere TeX Live con `latexmk`, `IEEEtran` y `babel` (`spanish`):
+
+```bash
+make -C docs/paper pdf    # genera docs/paper/paper_reproductor_audio.pdf
+```
+
 ## Preparar la microSD
 
 Imagen: Linux Console de Terasic para la DE1-SoC (`DE1_SoC_SD.img`, kernel 3.12). `/dev/sdX` es la microSD: `lsblk -o NAME,SIZE,RM,FSTYPE` la muestra con `RM` = 1. `dd` borra todo su contenido.
@@ -176,8 +206,8 @@ Para canciones sintéticas de prueba: `python3 tools/gen_test_wavs.py sd_prueba`
 
 ## Uso del sistema
 
-1. Con la microSD preparada, poné SW10 en MSEL = `01010` (interruptores 1 ON, 2 OFF, 3 ON, 4 OFF, 5 ON).
-2. Encendé la placa. U-Boot configura la FPGA, la pantalla muestra "Iniciando el HPS..." y luego la pista 1.
+1. Con la microSD preparada, colocar SW10 en MSEL = `01010` (interruptores 1 ON, 2 OFF, 3 ON, 4 OFF, 5 ON).
+2. Encender la placa. U-Boot configura la FPGA, la pantalla muestra "Iniciando el HPS..." y luego la pista 1.
 
 | Control | Función |
 |---|---|
@@ -220,4 +250,4 @@ bash fpga/scripts/build_fpga.sh programar                     # PC: FPGA por JTA
 | `sw/niosv/` | Aplicaciones bare metal del Nios V/m (`control`: botones, volumen y pantalla OLED; `bringup`: prueba de la etapa 1) |
 | `sd/` | Archivos de arranque que se instalan en la microSD |
 | `tools/` | Diseño de filtros, modelo de referencia, diagramas de tiempo, resumen de reportes, conversión ELF a HEX, canciones y microSD |
-| `docs/` | Documentación de diseño y evidencias de verificación |
+| `docs/` | Documentación de diseño, evidencias de verificación y artículo técnico IEEE en `docs/paper/` |

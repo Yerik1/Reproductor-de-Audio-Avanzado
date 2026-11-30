@@ -1,6 +1,6 @@
 # Arquitectura y partición hardware/software
 
-**Issue:** ARC-01 · **Estado:** propuesta para aprobación del equipo.
+**Issue:** ARC-01 · **Estado:** arquitectura implementada y validada en la DE1-SoC.
 
 ## Diagrama de bloques
 
