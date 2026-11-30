@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 # Genera el sistema de Platform Designer, compila el proyecto de Quartus, programa la FPGA
-# por JTAG o genera el .rbf que U-Boot carga desde la microSD para que la placa arranque sola.
-# Uso: fpga/scripts/build_fpga.sh [sistema|compilar|memoria|programar|rbf|todo]
+# por JTAG, genera el .rbf que U-Boot carga desde la microSD para que la placa arranque sola y
+# estima la potencia del diseno compilado.
+# Uso: bash fpga/scripts/build_fpga.sh [sistema|compilar|memoria|programar|rbf|potencia|todo]
 #   memoria : actualiza ram.hex en el .sof sin recompilar (Nios V embebido)
 #   rbf     : convierte el .sof a output_files/reproductor.rbf comprimido (MSEL = 01010, FPP x32)
+#   potencia: Power Analyzer sobre el diseno compilado (estimacion sin vectores, tasas por defecto)
 set -euo pipefail
 QDIR="$(cd "$(dirname "$0")/../quartus" && pwd)"
 ROOT="$(cd "$QDIR/../.." && pwd)"
@@ -18,7 +20,7 @@ sistema() {
 }
 
 requiere_hex() {
-    [[ -f ram.hex ]] || { echo "Falta fpga/quartus/ram.hex: ejecutar sw/niosv/build.sh control hex" >&2; exit 1; }
+    [[ -f ram.hex ]] || { echo "Falta fpga/quartus/ram.hex: ejecutar bash sw/niosv/build.sh control hex" >&2; exit 1; }
 }
 
 resumen() {
@@ -52,12 +54,19 @@ rbf() {
     ls -l output_files/reproductor.rbf
 }
 
+potencia() {
+    quartus_pow reproductor -c reproductor > logs/potencia.log 2>&1 || { grep -E "^Error" logs/potencia.log | head -10; exit 1; }
+    grep -E "Power Analyzer Status|Total Thermal Power|Core Dynamic|Core Static|I/O Thermal|Confidence" \
+        output_files/reproductor.pow.summary || true
+}
+
 case "${1:-todo}" in
     sistema)   sistema ;;
     compilar)  compilar ;;
     memoria)   memoria ;;
     programar) programar ;;
     rbf)       rbf ;;
-    todo)      sistema; "$ROOT/sw/niosv/build.sh" control hex; compilar; rbf; programar ;;
-    *) echo "uso: $0 [sistema|compilar|memoria|programar|rbf|todo]" >&2; exit 2 ;;
+    potencia)  potencia ;;
+    todo)      sistema; bash "$ROOT/sw/niosv/build.sh" control hex; compilar; rbf; programar ;;
+    *) echo "uso: $0 [sistema|compilar|memoria|programar|rbf|potencia|todo]" >&2; exit 2 ;;
 esac

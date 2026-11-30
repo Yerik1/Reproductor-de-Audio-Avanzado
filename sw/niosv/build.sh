@@ -2,12 +2,12 @@
 # Compila una aplicacion del Nios V/m contra el sistema generado.
 #   descargar : la carga por JTAG y abre la terminal de la JTAG UART
 #   hex       : genera fpga/quartus/ram.hex para inicializar la RAM del Nios V en el bitstream
-# Uso: sw/niosv/build.sh <aplicacion> [descargar|hex]
+# Uso: bash sw/niosv/build.sh <aplicacion> [descargar|hex]
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 APP=${1:-bringup}
 SOPC=$(find "$ROOT/fpga/quartus" -maxdepth 2 -name reproductor_soc.sopcinfo | head -n1)
-[[ -n "$SOPC" ]] || { echo "No existe reproductor_soc.sopcinfo; ejecutar fpga/scripts/build_fpga.sh sistema" >&2; exit 1; }
+[[ -n "$SOPC" ]] || { echo "No existe reproductor_soc.sopcinfo; ejecutar bash fpga/scripts/build_fpga.sh sistema" >&2; exit 1; }
 B="$ROOT/sw/niosv/build/$APP"
 rm -rf "$B"
 mkdir -p "$B/src"

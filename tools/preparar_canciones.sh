@@ -2,7 +2,7 @@
 # Prepara las canciones de la demostracion a partir de un .zip o una carpeta: las dos ultimas
 # (en orden alfabetico) a 8 kHz mono, las dos anteriores a 16 kHz estereo y el resto a
 # 44,1 kHz estereo, para cubrir las tres frecuencias que pide el enunciado con musica real.
-# Uso: tools/preparar_canciones.sh <canciones.zip|carpeta> <dir_salida>
+# Uso: bash tools/preparar_canciones.sh <canciones.zip|carpeta> <dir_salida>
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SRC=${1:?canciones.zip o carpeta}
@@ -37,7 +37,7 @@ if [[ -d "$OUT" && -n "$(ls -A "$OUT")" ]]; then
     exit 1
 fi
 mkdir -p "$OUT"
-"$ROOT/tools/prepare_music.sh" "$TMP/44" "$OUT" 44100 2
-"$ROOT/tools/prepare_music.sh" "$TMP/16" "$OUT" 16000 2
-"$ROOT/tools/prepare_music.sh" "$TMP/8"  "$OUT" 8000 1
+bash "$ROOT/tools/prepare_music.sh" "$TMP/44" "$OUT" 44100 2
+bash "$ROOT/tools/prepare_music.sh" "$TMP/16" "$OUT" 16000 2
+bash "$ROOT/tools/prepare_music.sh" "$TMP/8"  "$OUT" 8000 1
 echo "$(find "$OUT" -iname '*.wav' | wc -l) canciones, $(du -sh "$OUT" | cut -f1) en $OUT"

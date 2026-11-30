@@ -7,7 +7,7 @@
 #                       los servicios de red, SSH, web y demostracion se mueven a
 #                       /etc/rc-desactivados (no se borran)
 # Las canciones que ya estaban en /home/root/musica pasan a /home/root/pruebas.
-# Uso: sudo tools/preparar_sd.sh /dev/sdX <carpeta_con_wav>
+# Uso: sudo bash tools/preparar_sd.sh /dev/sdX <carpeta_con_wav>
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 DEV=${1:?dispositivo de la microSD, por ejemplo /dev/sdb}
@@ -23,7 +23,7 @@ P1=${DEV}1; P2=${DEV}2
 BIN="$ROOT/sw/build-arm/reproductor"
 RBF="$ROOT/fpga/quartus/output_files/reproductor.rbf"
 [[ -x "$BIN" ]] || { echo "falta $BIN: ejecutar make -C sw arm" >&2; exit 1; }
-[[ -f "$RBF" ]] || { echo "falta $RBF: ejecutar fpga/scripts/build_fpga.sh rbf" >&2; exit 1; }
+[[ -f "$RBF" ]] || { echo "falta $RBF: ejecutar bash fpga/scripts/build_fpga.sh rbf" >&2; exit 1; }
 command -v mkimage >/dev/null || { echo "falta mkimage: sudo apt install -y u-boot-tools" >&2; exit 1; }
 mapfile -d '' WAVS < <(find "$MUS" -maxdepth 1 -type f -iname '*.wav' -print0 | sort -z)
 (( ${#WAVS[@]} > 0 )) || { echo "no hay archivos .wav en $MUS" >&2; exit 1; }
