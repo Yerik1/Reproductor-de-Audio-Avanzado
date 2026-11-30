@@ -32,8 +32,24 @@ static volatile uint32_t *g_ap;
 #define AP(off) g_ap[(off) / 4u]
 
 static uint32_t hw_space(void *c) { (void)c; return AP(AP_REG_FIFO_SPACE); }
-static void hw_ctrl(void *c, uint32_t v) { (void)c; AP(AP_REG_CTRL) = v; }
 static void hw_track(void *c, uint32_t n) { (void)c; AP(AP_REG_TRACK) = n; }
+
+/* Antes de borrar los contadores de audio_proc (TIME_CLR) informa como termino la pista (QA-04).
+ * Al terminar la pista sola, la FIFO queda vacia una vez mientras se vacia el filtro. */
+static void hw_ctrl(void *c, uint32_t v)
+{
+    (void)c;
+    if (v & AP_CTRL_TIME_CLR) {
+        uint32_t played = AP(AP_REG_PLAYED);
+
+        if (played)
+            printf("[audio] pista %u: %u.%u s reproducidos, FIFO vacia %u, escrituras descartadas %u\n",
+                   (unsigned)AP(AP_REG_TRACK), (unsigned)(played / AP_FS_HZ),
+                   (unsigned)(played % AP_FS_HZ / (AP_FS_HZ / 10u)),
+                   (unsigned)AP(AP_REG_UNDERRUN), (unsigned)AP(AP_REG_OVERFLOW));
+    }
+    AP(AP_REG_CTRL) = v;
+}
 
 static int hw_idle(void *c)
 {

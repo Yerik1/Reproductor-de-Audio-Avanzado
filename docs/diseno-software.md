@@ -113,6 +113,8 @@ Mediciones en la placa (consola serie, cuatro arranques; el primero además guar
 
 Desde el inicio del kernel el reproductor queda listo en 2,3 s, con una variación de 0,05 s entre arranques; las lecturas de U-Boot suman 2,3 s.
 
+Desde el encendido hasta la pista `01/12` en la OLED la placa tarda 6,80–7,00 s (3 mediciones con cronómetro, promedio 6,89 s). El método, los 8 arranques del registro y las demás pruebas en la placa están en [`verificacion/sistema.md`](verificacion/sistema.md).
+
 ## Volumen (VOL-01, VOL-02)
 
 | Elemento | Valor |

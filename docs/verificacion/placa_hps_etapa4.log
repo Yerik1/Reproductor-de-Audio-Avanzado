@@ -1,0 +1,2654 @@
+=~=~=~=~=~=~=~=~=~=~=~= PuTTY log 2026.11.29 01:04:34 =~=~=~=~=~=~=~=~=~=~=~=
+
+U-Boot SPL 2013.01.01 (Nov 04 2013 - 19:51:38)
+BOARD : Altera SOCFPGA Cyclone V Board
+SDRAM: Initializing MMR registers
+SDRAM: Calibrating PHY
+SEQ.C: Preparing to start memory calibration
+SEQ.C: CALIBRATION PASSED
+ALTERA DWMMC: 0
+
+U-Boot 2013.01.01 (Oct 24 2013 - 17:40:22)
+
+CPU   : Altera SOCFPGA Platform
+BOARD : Altera SOCFPGA Cyclone V Board
+DRAM:  1 GiB
+MMC:   ALTERA DWMMC: 0
+In:    serial
+Out:   serial
+Err:   serial
+Net:   mii0
+Warning: failed to set MAC address
+
+Hit any key to stop autoboot:  0
+reading u-boot.scr
+349 bytes read in 5 ms (67.4 KiB/s)
+## Executing script at 02000000
+reading reproductor.rbf
+2903972 bytes read in 979 ms (2.8 MiB/s)
+reading zImage
+3809104 bytes read in 1284 ms (2.8 MiB/s)
+reading socfpga.dtb
+17119 bytes read in 13 ms (1.3 MiB/s)
+fpgaintf
+ffd08028: 00000000    ....
+fpga2sdram
+ffc25080: 00000000    ....
+axibridge
+ffd0501c: 00000000    ....
+## Flattened Device Tree blob at 00000100
+   Booting using the fdt blob at 0x00000100
+   Loading Device Tree to 03ff8000, end 03fff2de ... OK
+
+Starting kernel ...
+
+m25p80 spi2.0: unrecognized JEDEC id ffffff
+c_can_platform ffc00000.d_can: invalid resource
+dwmmc_socfpga ff704000.dwmmc0: data FIFO error (status=00000800)
+
+INIT: version 2.88 booting
+
+Sat Sep 28 04:37:00 UTC 2013
+
+INIT: Entering runlevel: 5
+
+catalogo /home/root/musica: 12 pistas validas, 0 descartadas
+[Detenido] pista 1/12: Anuel AA ft Fuerza Regida - SI ME MATAN A BALAZOS ( Visualizer - Anuel AA
+[arranque] reproductor listo a los 2.25 s de iniciado el kernel
+
+Poky 8.0 (Yocto Project 1.3 Reference Distro) 1.3
+ ttyS0
+
+socfpga login:
+U-Boot SPL 2013.01.01 (Nov 04 2013 - 19:51:38)
+BOARD : Altera SOCFPGA Cyclone V Board
+SDRAM: Initializing MMR registers
+SDRAM: Calibrating PHY
+SEQ.C: Preparing to start memory calibration
+SEQ.C: CALIBRATION PASSED
+ALTERA DWMMC: 0
+
+U-Boot 2013.01.01 (Oct 24 2013 - 17:40:22)
+
+CPU   : Altera SOCFPGA Platform
+BOARD : Altera SOCFPGA Cyclone V Board
+DRAM:  1 GiB
+MMC:   ALTERA DWMMC: 0
+In:    serial
+Out:   serial
+Err:   serial
+Net:   mii0
+Warning: failed to set MAC address
+
+Hit any key to stop autoboot:  0
+reading u-boot.scr
+349 bytes read in 5 ms (67.4 KiB/s)
+## Executing script at 02000000
+reading reproductor.rbf
+2903972 bytes read in 979 ms (2.8 MiB/s)
+reading zImage
+3809104 bytes read in 1284 ms (2.8 MiB/s)
+reading socfpga.dtb
+17119 bytes read in 13 ms (1.3 MiB/s)
+fpgaintf
+ffd08028: 00000000    ....
+fpga2sdram
+ffc25080: 00000000    ....
+axibridge
+ffd0501c: 00000000    ....
+## Flattened Device Tree blob at 00000100
+   Booting using the fdt blob at 0x00000100
+   Loading Device Tree to 03ff8000, end 03fff2de ... OK
+
+Starting kernel ...
+
+m25p80 spi2.0: unrecognized JEDEC id ffffff
+c_can_platform ffc00000.d_can: invalid resource
+dwmmc_socfpga ff704000.dwmmc0: data FIFO error (status=00000800)
+
+INIT: version 2.88 booting
+
+Sat Sep 28 04:37:00 UTC 2013
+
+INIT: Entering runlevel: 5
+
+catalogo /home/root/musica: 12 pistas validas, 0 descartadas
+[Detenido] pista 1/12: Anuel AA ft Fuerza Regida - SI ME MATAN A BALAZOS ( Visualizer - Anuel AA
+[arranque] reproductor listo a los 2.27 s de iniciado el kernel
+
+Poky 8.0 (Yocto Project 1.3 Reference Distro) 1.3
+ ttyS0
+
+socfpga login:
+U-Boot SPL 2013.01.01 (Nov 04 2013 - 19:51:38)
+BOARD : Altera SOCFPGA Cyclone V Board
+SDRAM: Initializing MMR registers
+SDRAM: Calibrating PHY
+SEQ.C: Preparing to start memory calibration
+SEQ.C: CALIBRATION PASSED
+ALTERA DWMMC: 0
+
+U-Boot 2013.01.01 (Oct 24 2013 - 17:40:22)
+
+CPU   : Altera SOCFPGA Platform
+BOARD : Altera SOCFPGA Cyclone V Board
+DRAM:  1 GiB
+MMC:   ALTERA DWMMC: 0
+In:    serial
+Out:   serial
+Err:   serial
+Net:   mii0
+Warning: failed to set MAC address
+
+Hit any key to stop autoboot:  0
+reading u-boot.scr
+349 bytes read in 5 ms (67.4 KiB/s)
+## Executing script at 02000000
+reading reproductor.rbf
+2903972 bytes read in 979 ms (2.8 MiB/s)
+reading zImage
+3809104 bytes read in 1284 ms (2.8 MiB/s)
+reading socfpga.dtb
+17119 bytes read in 13 ms (1.3 MiB/s)
+fpgaintf
+ffd08028: 00000000    ....
+fpga2sdram
+ffc25080: 00000000    ....
+axibridge
+ffd0501c: 00000000    ....
+## Flattened Device Tree blob at 00000100
+   Booting using the fdt blob at 0x00000100
+   Loading Device Tree to 03ff8000, end 03fff2de ... OK
+
+Starting kernel ...
+
+m25p80 spi2.0: unrecognized JEDEC id ffffff
+c_can_platform ffc00000.d_can: invalid resource
+dwmmc_socfpga ff704000.dwmmc0: data FIFO error (status=00000800)
+
+INIT: version 2.88 booting
+
+Sat Sep 28 04:37:00 UTC 2013
+
+INIT: Entering runlevel: 5
+
+catalogo /home/root/musica: 12 pistas validas, 0 descartadas
+[Detenido] pista 1/12: Anuel AA ft Fuerza Regida - SI ME MATAN A BALAZOS ( Visualizer - Anuel AA
+[arranque] reproductor listo a los 2.26 s de iniciado el kernel
+
+Poky 8.0 (Yocto Project 1.3 Reference Distro) 1.3
+ ttyS0
+
+socfpga login: 7
+U-Boot SPL 2013.01.01 (Nov 04 2013 - 19:51:38)
+BOARD : Altera SOCFPGA Cyclone V Board
+SDRAM: Initializing MMR registers
+SDRAM: Calibrating PHY
+SEQ.C: Preparing to start memory calibration
+SEQ.C: CALIBRATION PASSED
+ALTERA DWMMC: 0
+
+U-Boot 2013.01.01 (Oct 24 2013 - 17:40:22)
+
+CPU   : Altera SOCFPGA Platform
+BOARD : Altera SOCFPGA Cyclone V Board
+DRAM:  1 GiB
+MMC:   ALTERA DWMMC: 0
+In:    serial
+Out:   serial
+Err:   serial
+Net:   mii0
+Warning: failed to set MAC address
+
+Hit any key to stop autoboot:  0
+reading u-boot.scr
+349 bytes read in 5 ms (67.4 KiB/s)
+## Executing script at 02000000
+reading reproductor.rbf
+2903972 bytes read in 979 ms (2.8 MiB/s)
+reading zImage
+3809104 bytes read in 1284 ms (2.8 MiB/s)
+reading socfpga.dtb
+17119 bytes read in 13 ms (1.3 MiB/s)
+fpgaintf
+ffd08028: 00000000    ....
+fpga2sdram
+ffc25080: 00000000    ....
+axibridge
+ffd0501c: 00000000    ....
+## Flattened Device Tree blob at 00000100
+   Booting using the fdt blob at 0x00000100
+   Loading Device Tree to 03ff8000, end 03fff2de ... OK
+
+Starting kernel ...
+
+m25p80 spi2.0: unrecognized JEDEC id ffffff
+c_can_platform ffc00000.d_can: invalid resource
+dwmmc_socfpga ff704000.dwmmc0: data FIFO error (status=00000800)
+
+INIT: version 2.88 booting
+
+Sat Sep 28 04:37:00 UTC 2013
+
+INIT: Entering runlevel: 5
+
+catalogo /home/root/musica: 12 pistas validas, 0 descartadas
+[Detenido] pista 1/12: Anuel AA ft Fuerza Regida - SI ME MATAN A BALAZOS ( Visualizer - Anuel AA
+[arranque] reproductor listo a los 2.28 s de iniciado el kernel
+
+Poky 8.0 (Yocto Project 1.3 Reference Distro) 1.3
+ ttyS0
+
+socfpga login: root
+login[118]: root login  on `ttyS0'
+
+root@socfpga:~#
+U-Boot SPL 2013.01.01 (Nov 04 2013 - 19:51:38)
+BOARD : Altera SOCFPGA Cyclone V Board
+SDRAM: Initializing MMR registers
+SDRAM: Calibrating PHY
+SEQ.C: Preparing to start memory calibration
+SEQ.C: CALIBRATION PASSED
+ALTERA DWMMC: 0
+
+U-Boot 2013.01.01 (Oct 24 2013 - 17:40:22)
+
+CPU   : Altera SOCFPGA Platform
+BOARD : Altera SOCFPGA Cyclone V Board
+DRAM:  1 GiB
+MMC:   ALTERA DWMMC: 0
+In:    serial
+Out:   serial
+Err:   serial
+Net:   mii0
+Warning: failed to set MAC address
+
+Hit any key to stop autoboot:  0
+reading u-boot.scr
+349 bytes read in 5 ms (67.4 KiB/s)
+## Executing script at 02000000
+reading reproductor.rbf
+2903972 bytes read in 980 ms (2.8 MiB/s)
+reading zImage
+3809104 bytes read in 1284 ms (2.8 MiB/s)
+reading socfpga.dtb
+17119 bytes read in 13 ms (1.3 MiB/s)
+fpgaintf
+ffd08028: 00000000    ....
+fpga2sdram
+ffc25080: 00000000    ....
+axibridge
+ffd0501c: 00000000    ....
+## Flattened Device Tree blob at 00000100
+   Booting using the fdt blob at 0x00000100
+   Loading Device Tree to 03ff8000, end 03fff2de ... OK
+
+Starting kernel ...
+
+m25p80 spi2.0: unrecognized JEDEC id ffffff
+c_can_platform ffc00000.d_can: invalid resource
+
+INIT: version 2.88 booting
+
+Sat Sep 28 04:37:00 UTC 2013
+
+INIT: Entering runlevel: 5
+
+catalogo /home/root/musica: 12 pistas validas, 0 descartadas
+[Detenido] pista 1/12: Anuel AA ft Fuerza Regida - SI ME MATAN A BALAZOS ( Visualizer - Anuel AA
+[arranque] reproductor listo a los 2.31 s de iniciado el kernel
+
+Poky 8.0 (Yocto Project 1.3 Reference Distro) 1.3
+ ttyS0
+
+socfpga login: [Reproduciendo] pista 1/12: Anuel AA ft Fuerza Regida - SI ME MATAN A BALAZOS ( Visualizer - Anuel AA
+[Pausado] pista 1/12: Anuel AA ft Fuerza Regida - SI ME MATAN A BALAZOS ( Visualizer - Anuel AA
+
+Poky 8.0 (Yocto Project 1.3 Reference Distro) 1.3
+ ttyS0
+
+socfpga login: root
+login[118]: root login  on `ttyS0'
+
+root@socfpga:~# cat /proc/uptime: ; P=$(pidof reproductor  ); grep -E 'VmPeak
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+> cat /proc/uptime; P=$(pidof reproductor); grep -E 'VmPeak
+
+> cat /proc/uptime; P=$(pidof reproductor); grep -E 'VmPeak
+>
+
+> cat /proc/uptime; P=$(pidof reproductor); grep -E 'VmPeak
+
+=~=~=~=~=~=~=~=~=~=~=~= PuTTY log 2026.11.29 01:14:20 =~=~=~=~=~=~=~=~=~=~=~=
+
+432.24 861.88
+
+U-Boot SPL 2013.01.01 (Nov 04 2013 - 19:51:38)
+BOARD : Altera SOCFPGA Cyclone V Board
+SDRAM: Initializing MMR registers
+SDRAM: Calibrating PHY
+SEQ.C: Preparing to start memory calibration
+SEQ.C: CALIBRATION PASSED
+ALTERA DWMMC: 0
+
+U-Boot 2013.01.01 (Oct 24 2013 - 17:40:22)
+
+CPU   : Altera SOCFPGA Platform
+BOARD : Altera SOCFPGA Cyclone V Board
+DRAM:  1 GiB
+MMC:   ALTERA DWMMC: 0
+In:    serial
+Out:   serial
+Err:   serial
+Net:   mii0
+Warning: failed to set MAC address
+
+Hit any key to stop autoboot:  0
+reading u-boot.scr
+349 bytes read in 5 ms (67.4 KiB/s)
+## Executing script at 02000000
+reading reproductor.rbf
+2903972 bytes read in 979 ms (2.8 MiB/s)
+reading zImage
+3809104 bytes read in 1284 ms (2.8 MiB/s)
+reading socfpga.dtb
+17119 bytes read in 13 ms (1.3 MiB/s)
+fpgaintf
+ffd08028: 00000000    ....
+fpga2sdram
+ffc25080: 00000000    ....
+axibridge
+ffd0501c: 00000000    ....
+## Flattened Device Tree blob at 00000100
+   Booting using the fdt blob at 0x00000100
+   Loading Device Tree to 03ff8000, end 03fff2de ... OK
+
+Starting kernel ...
+
+m25p80 spi2.0: unrecognized JEDEC id ffffff
+c_can_platform ffc00000.d_can: invalid resource
+dwmmc_socfpga ff704000.dwmmc0: data FIFO error (status=00000800)
+
+INIT: version 2.88 booting
+
+Sat Sep 28 04:37:00 UTC 2013
+
+INIT: Entering runlevel: 5
+
+catalogo /home/root/musica: 12 pistas validas, 0 descartadas
+[Detenido] pista 1/12: Anuel AA ft Fuerza Regida - SI ME MATAN A BALAZOS ( Visualizer - Anuel AA
+[arranque] reproductor listo a los 2.32 s de iniciado el kernel
+
+Poky 8.0 (Yocto Project 1.3 Reference Distro) 1.3
+ ttyS0
+
+socfpga login: root
+login[120]: root login  on `ttyS0'
+
+root@socfpga:~# cat /proc/uptime  ; P=$(pidof reproductor)  ; grep -E 'VmPeak|VmHWM|
+root@socfpga:~# cat /proc/uptime; P=$(pidof reproductor); grep -E 'VmPeak|VmHWM
+
+A root@socfpga:~# cat /proc/uptime; P=$(pidof reproductor); grep -E 'VmPeak|VmHWM|
+root@socfpga:~# cat /proc/uptime; P=$(pidof reproductor); grep -E 'VmPeak|VmHWM
+
+root@socfpga:~# cat /proc/uptime; P=$(pidof reproductor); grep -E 'VmPeak|VmHWM
+root@socfpga:~# cat /proc/uptime; P=$(pidof reproductor); grep -E 'VmPeak|VmHWM
+
+root@socfpga:~# cat /proc/uptime; P=$(pidof reproductor); grep -E 'VmPeak|VmHWM|
+vM  root@socfpga:~# cat /proc/uptime; P=$(pidof reproductor); grep -E 'VmPeak|VmHWM|
+v root@socfpga:~# cat /proc/uptime; P=$(pidof reproductor); grep -E 'VmPeak|VmHWM|
+VmRSS" /proc[1@' /proc/$P/status; fre;   ee ; top
+160.36 319.03
+VmPeak:	    2800 kB
+VmHWM:	     304 kB
+VmRSS:	     304 kB
+             total         used         free       shared      buffers
+Mem:       1031824        11464      1020360            0          840
+-/+ buffers:              10624      1021200
+Swap:            0            0            0
+Mem: 11464K used, 1020360K free, 0K shrd, 844K buff, 3648K cached
+CPU:   4% usr   0% sys   0% nic  95% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   0% /home/root/reproductor -d /home/root/m
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  127   120 root     R     1660   0%   0% top
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+   14     2 root     SW<      0   0%   0% [khelper]
+Mem: 11480K used, 1020344K free, 0K shrd, 844K buff, 3676K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 2/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     R     2800   0%   0% /home/root/reproductor -d /home/root/m
+  127   120 root     R     1948   0%   0% top
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+   14     2 root     SW<      0   0%   0% [khelper]
+Mem: 11480K used, 1020344K free, 0K shrd, 844K buff, 3676K cached
+CPU:   0% usr   0% sys   0% nic  99% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   0% /home/root/reproductor -d /home/root/m
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  127   120 root     R     1948   0%   0% top
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+   14     2 root     SW<      0   0%   0% [khelper]
+Mem: 11480K used, 1020344K free, 0K shrd, 844K buff, 3676K cached
+CPU:   0% usr   0% sys   0% nic  99% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   0% /home/root/reproductor -d /home/root/m
+  127   120 root     R     1948   0%   0% top
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+   14     2 root     SW<      0   0%   0% [khelper]
+Mem: 11480K used, 1020344K free, 0K shrd, 844K buff, 3676K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   0% /home/root/reproductor -d /home/root/m
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  127   120 root     R     1948   0%   0% top
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+   14     2 root     SW<      0   0%   0% [khelper]
+Mem: 11480K used, 1020344K free, 0K shrd, 844K buff, 3676K cached
+CPU:   0% usr   0% sys   0% nic  99% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   0% /home/root/reproductor -d /home/root/m
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  127   120 root     R     1948   0%   0% top
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+   14     2 root     SW<      0   0%   0% [khelper]
+Mem: 11480K used, 1020344K free, 0K shrd, 844K buff, 3676K cached
+CPU:   0% usr   0% sys   0% nic  99% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   0% /home/root/reproductor -d /home/root/m
+  127   120 root     R     1948   0%   0% top
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+   14     2 root     SW<      0   0%   0% [khelper]
+Mem: 11480K used, 1020344K free, 0K shrd, 844K buff, 3676K cached
+CPU:   0% usr   0% sys   0% nic  99% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   0% /home/root/reproductor -d /home/root/m
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  127   120 root     R     1948   0%   0% top
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+   14     2 root     SW<      0   0%   0% [khelper]
+Mem: 11480K used, 1020344K free, 0K shrd, 844K buff, 3676K cached
+CPU:   0% usr   0% sys   0% nic  99% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   0% /home/root/reproductor -d /home/root/m
+  127   120 root     R     1948   0%   0% top
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+   14     2 root     SW<      0   0%   0% [khelper]
+Mem: 11480K used, 1020344K free, 0K shrd, 844K buff, 3676K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   0% /home/root/reproductor -d /home/root/m
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  127   120 root     R     1948   0%   0% top
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+   14     2 root     SW<      0   0%   0% [khelper]
+Mem: 11480K used, 1020344K free, 0K shrd, 844K buff, 3676K cached
+CPU:   0% usr   0% sys   0% nic  99% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   0% /home/root/reproductor -d /home/root/m
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  127   120 root     R     1948   0%   0% top
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+   14     2 root     SW<      0   0%   0% [khelper]
+Mem: 11480K used, 1020344K free, 0K shrd, 844K buff, 3676K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   0% /home/root/reproductor -d /home/root/m
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  127   120 root     R     1948   0%   0% top
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+   14     2 root     SW<      0   0%   0% [khelper]
+Mem: 11480K used, 1020344K free, 0K shrd, 844K buff, 3676K cached
+CPU:   0% usr   0% sys   0% nic  99% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   0% /home/root/reproductor -d /home/root/m
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  127   120 root     R     1948   0%   0% top
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+   14     2 root     SW<      0   0%   0% [khelper]
+Mem: 11480K used, 1020344K free, 0K shrd, 844K buff, 3676K cached
+CPU:   0% usr   0% sys   0% nic  99% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   0% /home/root/reproductor -d /home/root/m
+  127   120 root     R     1948   0%   0% top
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+   14     2 root     SW<      0   0%   0% [khelper]
+Mem: 11480K used, 1020344K free, 0K shrd, 844K buff, 3676K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   0% /home/root/reproductor -d /home/root/m
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  127   120 root     R     1948   0%   0% top
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+   14     2 root     SW<      0   0%   0% [khelper]
+Mem: 11480K used, 1020344K free, 0K shrd, 844K buff, 3676K cached
+CPU:   0% usr   0% sys   0% nic  99% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   0% /home/root/reproductor -d /home/root/m
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  127   120 root     R     1948   0%   0% top
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+   14     2 root     SW<      0   0%   0% [khelper]
+Mem: 11480K used, 1020344K free, 0K shrd, 844K buff, 3676K cached
+CPU:   0% usr   0% sys   0% nic  99% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   0% /home/root/reproductor -d /home/root/m
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  127   120 root     R     1948   0%   0% top
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+   14     2 root     SW<      0   0%   0% [khelper]
+Mem: 11480K used, 1020344K free, 0K shrd, 844K buff, 3676K cached
+CPU:   0% usr   0% sys   0% nic  99% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   0% /home/root/reproductor -d /home/root/m
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  127   120 root     R     1948   0%   0% top
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+   14     2 root     SW<      0   0%   0% [khelper]
+Mem: 11480K used, 1020344K free, 0K shrd, 844K buff, 3676K cached
+CPU:   0% usr   0% sys   0% nic  99% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   0% /home/root/reproductor -d /home/root/m
+  127   120 root     R     1948   0%   0% top
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+   14     2 root     SW<      0   0%   0% [khelper]
+Mem: 11480K used, 1020344K free, 0K shrd, 844K buff, 3676K cached
+CPU:   0% usr   0% sys   0% nic 100% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   0% /home/root/reproductor -d /home/root/m
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  127   120 root     R     1948   0%   0% top
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+   14     2 root     SW<      0   0%   0% [khelper]
+[Reproduciendo] pista 1/12: Anuel AA ft Fuerza Regida - SI ME MATAN A BALAZOS ( Visualizer - Anuel AA
+[Pausado] pista 1/12: Anuel AA ft Fuerza Regida - SI ME MATAN A BALAZOS ( Visualizer - Anuel AA
+[Reproduciendo] pista 1/12: Anuel AA ft Fuerza Regida - SI ME MATAN A BALAZOS ( Visualizer - Anuel AA
+[Pausado] pista 1/12: Anuel AA ft Fuerza Regida - SI ME MATAN A BALAZOS ( Visualizer - Anuel AA
+[Reproduciendo] pista 1/12: Anuel AA ft Fuerza Regida - SI ME MATAN A BALAZOS ( Visualizer - Anuel AA
+Mem: 11976K used, 1019848K free, 0K shrd, 848K buff, 4128K cached
+CPU:   0% usr   0% sys   0% nic  99% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   1% /home/root/reproductor -d /home/root/m
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  127   120 root     R     1948   0%   0% top
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+   14     2 root     SW<      0   0%   0% [khelper]
+Mem: 12968K used, 1018856K free, 0K shrd, 848K buff, 5024K cached
+CPU:   1% usr   0% sys   0% nic  98% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   1% /home/root/reproductor -d /home/root/m
+  127   120 root     R     1948   0%   0% top
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+   14     2 root     SW<      0   0%   0% [khelper]
+[audio] pista 1: 11.0 s reproducidos, FIFO vacia 0, escrituras descartadas 0
+[Reproduciendo] pista 2/12: Anuel AA - Las Mas Bonitas Son P#tas (Video Oficial) - Anuel AA
+Mem: 14084K used, 1017740K free, 0K shrd, 852K buff, 6116K cached
+CPU:   0% usr   0% sys   0% nic  98% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   1% /home/root/reproductor -d /home/root/m
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  127   120 root     R     1948   0%   0% top
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+   14     2 root     SW<      0   0%   0% [khelper]
+[audio] pista 2: 0.7 s reproducidos, FIFO vacia 0, escrituras descartadas 0
+[Reproduciendo] pista 3/12: De la Vida Como Pelicula Tragedia Comedia y Ficcion - Artista desconocido
+[audio] pista 3: 0.8 s reproducidos, FIFO vacia 0, escrituras descartadas 0
+[Reproduciendo] pista 4/12: @DorianAmpie - SANGRE FRIA 🩸🥶 - Dorian Ampie
+[audio] pista 4: 0.8 s reproducidos, FIFO vacia 0, escrituras descartadas 0
+[Reproduciendo] pista 5/12: Gimario - Galan Nunca Muere (Jeey Productions) - Artista desconocido
+[audio] pista 5: 0.7 s reproducidos, FIFO vacia 0, escrituras descartadas 0
+[Reproduciendo] pista 6/12: Lil Quil - Sr Oficial - Donovan Cabrera
+Mem: 15696K used, 1016128K free, 0K shrd, 868K buff, 7808K cached
+CPU:   1% usr   0% sys   0% nic  97% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   1% /home/root/reproductor -d /home/root/m
+  127   120 root     R     1948   0%   0% top
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+   14     2 root     SW<      0   0%   0% [khelper]
+Mem: 16564K used, 1015260K free, 0K shrd, 868K buff, 8704K cached
+CPU:   1% usr   0% sys   0% nic  98% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   1% /home/root/reproductor -d /home/root/m
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  127   120 root     R     1948   0%   0% top
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+   14     2 root     SW<      0   0%   0% [khelper]
+[audio] pista 6: 9.2 s reproducidos, FIFO vacia 0, escrituras descartadas 0
+[Reproduciendo] pista 5/12: Gimario - Galan Nunca Muere (Jeey Productions) - Artista desconocido
+[audio] pista 5: 0.6 s reproducidos, FIFO vacia 0, escrituras descartadas 0
+[Reproduciendo] pista 4/12: @DorianAmpie - SANGRE FRIA 🩸🥶 - Dorian Ampie
+[audio] pista 4: 0.7 s reproducidos, FIFO vacia 0, escrituras descartadas 0
+[Reproduciendo] pista 3/12: De la Vida Como Pelicula Tragedia Comedia y Ficcion - Artista desconocido
+[audio] pista 3: 0.9 s reproducidos, FIFO vacia 0, escrituras descartadas 0
+[audio] pista 2: 0.0 s reproducidos, FIFO vacia 0, escrituras descartadas 0
+[Reproduciendo] pista 2/12: Anuel AA - Las Mas Bonitas Son P#tas (Video Oficial) - Anuel AA
+Mem: 16812K used, 1015012K free, 0K shrd, 868K buff, 8988K cached
+CPU:   1% usr   0% sys   0% nic  97% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   2% /home/root/reproductor -d /home/root/m
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  127   120 root     R     1948   0%   0% top
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+   14     2 root     SW<      0   0%   0% [khelper]
+[audio] pista 2: 1.0 s reproducidos, FIFO vacia 0, escrituras descartadas 0
+[Reproduciendo] pista 1/12: Anuel AA ft Fuerza Regida - SI ME MATAN A BALAZOS ( Visualizer - Anuel AA
+Mem: 16812K used, 1015012K free, 0K shrd, 868K buff, 8988K cached
+CPU:   1% usr   0% sys   0% nic  98% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   1% /home/root/reproductor -d /home/root/m
+  127   120 root     R     1948   0%   0% top
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+   14     2 root     SW<      0   0%   0% [khelper]
+[audio] pista 1: 7.3 s reproducidos, FIFO vacia 0, escrituras descartadas 0
+[Detenido] pista 1/12: Anuel AA ft Fuerza Regida - SI ME MATAN A BALAZOS ( Visualizer - Anuel AA
+[audio] pista 1: 0.0 s reproducidos, FIFO vacia 0, escrituras descartadas 0
+[Detenido] pista 1/12: Anuel AA ft Fuerza Regida - SI ME MATAN A BALAZOS ( Visualizer - Anuel AA
+[Detenido] pista 1/12: Anuel AA ft Fuerza Regida - SI ME MATAN A BALAZOS ( Visualizer - Anuel AA
+Mem: 16812K used, 1015012K free, 0K shrd, 876K buff, 8988K cached
+CPU:   0% usr   0% sys   0% nic  99% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   1% /home/root/reproductor -d /home/root/m
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  127   120 root     R     1948   0%   0% top
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+   14     2 root     SW<      0   0%   0% [khelper]
+[Detenido] pista 1/12: Anuel AA ft Fuerza Regida - SI ME MATAN A BALAZOS ( Visualizer - Anuel AA
+[Detenido] pista 1/12: Anuel AA ft Fuerza Regida - SI ME MATAN A BALAZOS ( Visualizer - Anuel AA
+Mem: 16936K used, 1014888K free, 0K shrd, 884K buff, 8988K cached
+CPU:   0% usr   0% sys   0% nic  99% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   0% /home/root/reproductor -d /home/root/m
+  127   120 root     R     1948   0%   0% top
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+   14     2 root     SW<      0   0%   0% [khelper]
+[Reproduciendo] pista 1/12: Anuel AA ft Fuerza Regida - SI ME MATAN A BALAZOS ( Visualizer - Anuel AA
+Mem: 16936K used, 1014888K free, 0K shrd, 884K buff, 8988K cached
+CPU:   0% usr   0% sys   0% nic  99% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   1% /home/root/reproductor -d /home/root/m
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  127   120 root     R     1948   0%   0% top
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+   14     2 root     SW<      0   0%   0% [khelper]
+Mem: 16936K used, 1014888K free, 0K shrd, 892K buff, 8988K cached
+CPU:   1% usr   0% sys   0% nic  98% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   1% /home/root/reproductor -d /home/root/m
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  127   120 root     R     1948   0%   0% top
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+   14     2 root     SW<      0   0%   0% [khelper]
+Mem: 17184K used, 1014640K free, 0K shrd, 900K buff, 9216K cached
+CPU:   1% usr   0% sys   0% nic  98% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   1% /home/root/reproductor -d /home/root/m
+  127   120 root     R     1948   0%   0% top
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+   14     2 root     SW<      0   0%   0% [khelper]
+Mem: 18052K used, 1013772K free, 0K shrd, 908K buff, 10112K cached
+CPU:   1% usr   0% sys   0% nic  98% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     R     2800   0%   1% /home/root/reproductor -d /home/root/m
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  127   120 root     R     1948   0%   0% top
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+   14     2 root     SW<      0   0%   0% [khelper]
+Mem: 18796K used, 1013028K free, 0K shrd, 916K buff, 10880K cached
+CPU:   1% usr   0% sys   0% nic  98% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   1% /home/root/reproductor -d /home/root/m
+  127   120 root     R     1948   0%   0% top
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+   14     2 root     SW<      0   0%   0% [khelper]
+Mem: 19788K used, 1012036K free, 0K shrd, 928K buff, 11768K cached
+CPU:   1% usr   0% sys   0% nic  98% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   1% /home/root/reproductor -d /home/root/m
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  127   120 root     R     1948   0%   0% top
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+   14     2 root     SW<      0   0%   0% [khelper]
+Mem: 20656K used, 1011168K free, 0K shrd, 936K buff, 12664K cached
+CPU:   1% usr   0% sys   0% nic  98% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   1% /home/root/reproductor -d /home/root/m
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  127   120 root     R     1948   0%   0% top
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+   14     2 root     SW<      0   0%   0% [khelper]
+Mem: 21524K used, 1010300K free, 0K shrd, 936K buff, 13568K cached
+CPU:   1% usr   0% sys   0% nic  98% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   1% /home/root/reproductor -d /home/root/m
+  127   120 root     R     1948   0%   0% top
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+   14     2 root     SW<      0   0%   0% [khelper]
+Mem: 22268K used, 1009556K free, 0K shrd, 944K buff, 14336K cached
+CPU:   1% usr   0% sys   0% nic  98% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   1% /home/root/reproductor -d /home/root/m
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  127   120 root     R     1948   0%   0% top
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+   14     2 root     SW<      0   0%   0% [khelper]
+Mem: 23260K used, 1008564K free, 0K shrd, 956K buff, 15232K cached
+CPU:   1% usr   0% sys   0% nic  98% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   1% /home/root/reproductor -d /home/root/m
+  127   120 root     R     1948   0%   0% top
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+   14     2 root     SW<      0   0%   0% [khelper]
+Mem: 24128K used, 1007696K free, 0K shrd, 964K buff, 16128K cached
+CPU:   1% usr   0% sys   0% nic  98% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   1% /home/root/reproductor -d /home/root/m
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  127   120 root     R     1948   0%   0% top
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+   14     2 root     SW<      0   0%   0% [khelper]
+Mem: 24996K used, 1006828K free, 0K shrd, 972K buff, 17024K cached
+CPU:   1% usr   0% sys   0% nic  98% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   1% /home/root/reproductor -d /home/root/m
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  127   120 root     R     1948   0%   0% top
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+   14     2 root     SW<      0   0%   0% [khelper]
+Mem: 25864K used, 1005960K free, 0K shrd, 980K buff, 17792K cached
+CPU:   0% usr   0% sys   0% nic  98% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   1% /home/root/reproductor -d /home/root/m
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  127   120 root     R     1948   0%   0% top
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+   14     2 root     SW<      0   0%   0% [khelper]
+Mem: 26732K used, 1005092K free, 0K shrd, 980K buff, 18688K cached
+CPU:   1% usr   0% sys   0% nic  98% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   1% /home/root/reproductor -d /home/root/m
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  127   120 root     R     1948   0%   0% top
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+   14     2 root     SW<      0   0%   0% [khelper]
+Mem: 27600K used, 1004224K free, 0K shrd, 992K buff, 19584K cached
+CPU:   1% usr   0% sys   0% nic  98% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     R     2800   0%   1% /home/root/reproductor -d /home/root/m
+  127   120 root     R     1948   0%   0% top
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+   14     2 root     SW<      0   0%   0% [khelper]
+Mem: 28468K used, 1003356K free, 0K shrd, 1000K buff, 20452K cached
+CPU:   1% usr   0% sys   0% nic  98% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   1% /home/root/reproductor -d /home/root/m
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  127   120 root     R     1948   0%   0% top
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+   14     2 root     SW<      0   0%   0% [khelper]
+Mem: 29336K used, 1002488K free, 0K shrd, 1008K buff, 21248K cached
+CPU:   1% usr   0% sys   0% nic  98% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   1% /home/root/reproductor -d /home/root/m
+  127   120 root     R     1948   0%   0% top
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+   14     2 root     SW<      0   0%   0% [khelper]
+Mem: 30204K used, 1001620K free, 0K shrd, 1016K buff, 22144K cached
+CPU:   1% usr   0% sys   0% nic  98% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   1% /home/root/reproductor -d /home/root/m
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  127   120 root     R     1948   0%   0% top
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+   14     2 root     SW<      0   0%   0% [khelper]
+Mem: 31072K used, 1000752K free, 0K shrd, 1024K buff, 23040K cached
+CPU:   1% usr   0% sys   0% nic  98% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   1% /home/root/reproductor -d /home/root/m
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  127   120 root     R     1948   0%   0% top
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+   14     2 root     SW<      0   0%   0% [khelper]
+Mem: 31940K used, 999884K free, 0K shrd, 1028K buff, 23908K cached
+CPU:   1% usr   0% sys   0% nic  98% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   1% /home/root/reproductor -d /home/root/m
+  127   120 root     R     1948   0%   0% top
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+   14     2 root     SW<      0   0%   0% [khelper]
+Mem: 32808K used, 999016K free, 0K shrd, 1036K buff, 24704K cached
+CPU:   1% usr   0% sys   0% nic  98% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   1% /home/root/reproductor -d /home/root/m
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  127   120 root     R     1948   0%   0% top
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+   14     2 root     SW<      0   0%   0% [khelper]
+Mem: 33676K used, 998148K free, 0K shrd, 1044K buff, 25600K cached
+CPU:   1% usr   0% sys   0% nic  98% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   1% /home/root/reproductor -d /home/root/m
+  127   120 root     R     1948   0%   0% top
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+   14     2 root     SW<      0   0%   0% [khelper]
+Mem: 34544K used, 997280K free, 0K shrd, 1052K buff, 26496K cached
+CPU:   1% usr   0% sys   0% nic  98% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   1% /home/root/reproductor -d /home/root/m
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  127   120 root     R     1948   0%   0% top
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+   14     2 root     SW<      0   0%   0% [khelper]
+Mem: 35536K used, 996288K free, 0K shrd, 1064K buff, 27360K cached
+CPU:   1% usr   0% sys   0% nic  98% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 2/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   2% /home/root/reproductor -d /home/root/m
+  127   120 root     R     1948   0%   0% top
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+   14     2 root     SW<      0   0%   0% [khelper]
+Mem: 36280K used, 995544K free, 0K shrd, 1072K buff, 28160K cached
+CPU:   1% usr   0% sys   0% nic  98% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   1% /home/root/reproductor -d /home/root/m
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  127   120 root     R     1948   0%   0% top
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+   14     2 root     SW<      0   0%   0% [khelper]
+Mem: 37148K used, 994676K free, 0K shrd, 1072K buff, 29056K cached
+CPU:   0% usr   0% sys   0% nic  99% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   1% /home/root/reproductor -d /home/root/m
+   41     2 root     SW       0   0%   0% [kworker/0:1]
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  127   120 root     R     1948   0%   0% top
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+Mem: 38016K used, 993808K free, 0K shrd, 1080K buff, 29924K cached
+CPU:   1% usr   0% sys   0% nic  98% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   1% /home/root/reproductor -d /home/root/m
+  127   120 root     R     1948   0%   0% top
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+   41     2 root     SW       0   0%   0% [kworker/0:1]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+Mem: 39008K used, 992816K free, 0K shrd, 1088K buff, 30820K cached
+CPU:   1% usr   0% sys   0% nic  98% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   1% /home/root/reproductor -d /home/root/m
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  127   120 root     R     1948   0%   0% top
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+   41     2 root     SW       0   0%   0% [kworker/0:1]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+Mem: 39752K used, 992072K free, 0K shrd, 1100K buff, 31616K cached
+CPU:   1% usr   0% sys   0% nic  98% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   1% /home/root/reproductor -d /home/root/m
+  127   120 root     R     1948   0%   0% top
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+   41     2 root     SW       0   0%   0% [kworker/0:1]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+Mem: 40620K used, 991204K free, 0K shrd, 1108K buff, 32512K cached
+CPU:   1% usr   0% sys   0% nic  98% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   1% /home/root/reproductor -d /home/root/m
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  127   120 root     R     1948   0%   0% top
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+   41     2 root     SW       0   0%   0% [kworker/0:1]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+Mem: 41612K used, 990212K free, 0K shrd, 1116K buff, 33436K cached
+CPU:   1% usr   0% sys   0% nic  98% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   1% /home/root/reproductor -d /home/root/m
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  127   120 root     R     1948   0%   0% top
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+   41     2 root     SW       0   0%   0% [kworker/0:1]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+Mem: 42356K used, 989468K free, 0K shrd, 1116K buff, 34204K cached
+CPU:   1% usr   0% sys   0% nic  98% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   1% /home/root/reproductor -d /home/root/m
+  127   120 root     R     1948   0%   0% top
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+   41     2 root     SW       0   0%   0% [kworker/0:1]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+Mem: 43224K used, 988600K free, 0K shrd, 1124K buff, 35100K cached
+CPU:   1% usr   0% sys   0% nic  98% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   1% /home/root/reproductor -d /home/root/m
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  127   120 root     R     1948   0%   0% top
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+   41     2 root     SW       0   0%   0% [kworker/0:1]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+Mem: 44092K used, 987732K free, 0K shrd, 1136K buff, 35996K cached
+CPU:   1% usr   0% sys   0% nic  98% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 2/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   1% /home/root/reproductor -d /home/root/m
+  127   120 root     R     1948   0%   0% top
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+   41     2 root     SW       0   0%   0% [kworker/0:1]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+Mem: 45084K used, 986740K free, 0K shrd, 1144K buff, 36892K cached
+CPU:   1% usr   0% sys   0% nic  98% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   1% /home/root/reproductor -d /home/root/m
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  127   120 root     R     1948   0%   0% top
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+   41     2 root     SW       0   0%   0% [kworker/0:1]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+Mem: 45828K used, 985996K free, 0K shrd, 1152K buff, 37660K cached
+CPU:   1% usr   0% sys   0% nic  98% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   1% /home/root/reproductor -d /home/root/m
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  127   120 root     R     1948   0%   0% top
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+   41     2 root     SW       0   0%   0% [kworker/0:1]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+Mem: 46696K used, 985128K free, 0K shrd, 1160K buff, 38556K cached
+CPU:   1% usr   0% sys   0% nic  98% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   1% /home/root/reproductor -d /home/root/m
+  127   120 root     R     1948   0%   0% top
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+   41     2 root     SW       0   0%   0% [kworker/0:1]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+Mem: 47688K used, 984136K free, 0K shrd, 1168K buff, 39444K cached
+CPU:   1% usr   0% sys   0% nic  98% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   1% /home/root/reproductor -d /home/root/m
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  127   120 root     R     1948   0%   0% top
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+   41     2 root     SW       0   0%   0% [kworker/0:1]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+Mem: 48556K used, 983268K free, 0K shrd, 1172K buff, 40348K cached
+CPU:   0% usr   0% sys   0% nic  98% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   1% /home/root/reproductor -d /home/root/m
+  127   120 root     R     1948   0%   0% top
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+   41     2 root     SW       0   0%   0% [kworker/0:1]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+Mem: 49300K used, 982524K free, 0K shrd, 1180K buff, 41116K cached
+CPU:   0% usr   0% sys   0% nic  98% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   1% /home/root/reproductor -d /home/root/m
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  127   120 root     R     1948   0%   0% top
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+   41     2 root     SW       0   0%   0% [kworker/0:1]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+Mem: 50168K used, 981656K free, 0K shrd, 1188K buff, 42012K cached
+CPU:   1% usr   0% sys   0% nic  98% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   1% /home/root/reproductor -d /home/root/m
+  127   120 root     R     1948   0%   0% top
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+   41     2 root     SW       0   0%   0% [kworker/0:1]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+Mem: 51160K used, 980664K free, 0K shrd, 1196K buff, 42908K cached
+CPU:   1% usr   0% sys   0% nic  97% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   2% /home/root/reproductor -d /home/root/m
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  127   120 root     R     1948   0%   0% top
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+   41     2 root     SW       0   0%   0% [kworker/0:1]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+Mem: 52028K used, 979796K free, 0K shrd, 1208K buff, 43772K cached
+CPU:   1% usr   0% sys   0% nic  98% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     R     2800   0%   1% /home/root/reproductor -d /home/root/m
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  127   120 root     R     1948   0%   0% top
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+   41     2 root     SW       0   0%   0% [kworker/0:1]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+Mem: 52772K used, 979052K free, 0K shrd, 1216K buff, 44572K cached
+CPU:   1% usr   0% sys   0% nic  98% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   1% /home/root/reproductor -d /home/root/m
+  127   120 root     R     1948   0%   0% top
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+   41     2 root     SW       0   0%   0% [kworker/0:1]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+Mem: 53640K used, 978184K free, 0K shrd, 1224K buff, 45468K cached
+CPU:   1% usr   0% sys   0% nic  98% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   1% /home/root/reproductor -d /home/root/m
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  127   120 root     R     1948   0%   0% top
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+   41     2 root     SW       0   0%   0% [kworker/0:1]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+Mem: 54632K used, 977192K free, 0K shrd, 1224K buff, 46364K cached
+CPU:   1% usr   0% sys   0% nic  98% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   1% /home/root/reproductor -d /home/root/m
+  127   120 root     R     1948   0%   0% top
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+   41     2 root     SW       0   0%   0% [kworker/0:1]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+Mem: 55500K used, 976324K free, 0K shrd, 1232K buff, 47232K cached
+CPU:   1% usr   0% sys   0% nic  98% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   1% /home/root/reproductor -d /home/root/m
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  127   120 root     R     1948   0%   0% top
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+   41     2 root     SW       0   0%   0% [kworker/0:1]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+   13     2 root     SW<      0   0%   0% [kworker/1:0H]
+Mem: 56244K used, 975580K free, 0K shrd, 1244K buff, 48028K cached
+CPU:   1% usr   0% sys   0% nic  98% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 2/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   1% /home/root/reproductor -d /home/root/m
+   46     2 root     SW       0   0%   0% [kjournald]
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  127   120 root     R     1948   0%   0% top
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+   41     2 root     SW       0   0%   0% [kworker/0:1]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+Mem: 57236K used, 974588K free, 0K shrd, 1252K buff, 48924K cached
+CPU:   1% usr   0% sys   0% nic  98% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   1% /home/root/reproductor -d /home/root/m
+  127   120 root     R     1948   0%   0% top
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+   41     2 root     SW       0   0%   0% [kworker/0:1]
+   46     2 root     SW       0   0%   0% [kjournald]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+   12     2 root     SW       0   0%   0% [kworker/1:0]
+Mem: 58104K used, 973720K free, 0K shrd, 1260K buff, 49820K cached
+CPU:   1% usr   0% sys   0% nic  98% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   1% /home/root/reproductor -d /home/root/m
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+   22     2 root     SW       0   0%   0% [kworker/1:1]
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  127   120 root     R     1948   0%   0% top
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+   41     2 root     SW       0   0%   0% [kworker/0:1]
+   46     2 root     SW       0   0%   0% [kjournald]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+Mem: 58972K used, 972852K free, 0K shrd, 1268K buff, 50688K cached
+CPU:   1% usr   0% sys   0% nic  98% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   1% /home/root/reproductor -d /home/root/m
+  127   120 root     R     1948   0%   0% top
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+   22     2 root     SW       0   0%   0% [kworker/1:1]
+   41     2 root     SW       0   0%   0% [kworker/0:1]
+   46     2 root     SW       0   0%   0% [kjournald]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+Mem: 59716K used, 972108K free, 0K shrd, 1268K buff, 51484K cached
+CPU:   1% usr   0% sys   0% nic  98% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   1% /home/root/reproductor -d /home/root/m
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  127   120 root     R     1948   0%   0% top
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+   22     2 root     SW       0   0%   0% [kworker/1:1]
+   41     2 root     SW       0   0%   0% [kworker/0:1]
+   46     2 root     SW       0   0%   0% [kjournald]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+Mem: 60708K used, 971116K free, 0K shrd, 1280K buff, 52380K cached
+CPU:   1% usr   0% sys   0% nic  98% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   1% /home/root/reproductor -d /home/root/m
+  127   120 root     R     1948   0%   0% top
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+   22     2 root     SW       0   0%   0% [kworker/1:1]
+   41     2 root     SW       0   0%   0% [kworker/0:1]
+   46     2 root     SW       0   0%   0% [kjournald]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+Mem: 61576K used, 970248K free, 0K shrd, 1288K buff, 53276K cached
+CPU:   1% usr   0% sys   0% nic  98% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   1% /home/root/reproductor -d /home/root/m
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  127   120 root     R     1948   0%   0% top
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+   22     2 root     SW       0   0%   0% [kworker/1:1]
+   41     2 root     SW       0   0%   0% [kworker/0:1]
+   46     2 root     SW       0   0%   0% [kjournald]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+Mem: 62444K used, 969380K free, 0K shrd, 1296K buff, 54144K cached
+CPU:   0% usr   0% sys   0% nic  98% idle   0% io   0% irq   0% sirq
+Load average: 0.00 0.00 0.00 1/41 127
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  122   116 root     S     2800   0%   1% /home/root/reproductor -d /home/root/m
+   43     2 root     SW       0   0%   0% [mmcqd/0]
+  120     1 root     S     2500   0%   0% -sh
+  116     1 root     S     2100   0%   0% {iniciar.sh} /bin/sh /home/root/inicia
+  127   120 root     R     1948   0%   0% top
+  121     1 root     S     1564   0%   0% /sbin/getty 38400 tty1
+    1     0 root     S     1316   0%   0% init [5]
+    6     2 root     SW       0   0%   0% [kworker/u4:0]
+   22     2 root     SW       0   0%   0% [kworker/1:1]
+   41     2 root     SW       0   0%   0% [kworker/0:1]
+   46     2 root     SW       0   0%   0% [kjournald]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     SW       0   0%   0% [ksoftirqd/0]
+    4     2 root     SW       0   0%   0% [kworker/0:0]
+    5     2 root     SW<      0   0%   0% [kworker/0:0H]
+    7     2 root     SW       0   0%   0% [migration/0]
+    8     2 root     SW       0   0%   0% [rcu_bh]
+    9     2 root     SW       0   0%   0% [rcu_sched]
+   10     2 root     SW       0   0%   0% [migration/1]
+   11     2 root     SW       0   0%   0% [ksoftirqd/1]
+
+U-Boot SPL 2013.01.01 (Nov 04 2013 - 19:51:38)
+BOARD : Altera SOCFPGA Cyclone V Board
+SDRAM: Initializing MMR registers
+SDRAM: Calibrating PHY
+SEQ.C: Preparing to start memory calibration
+SEQ.C: CALIBRATION PASSED
+ALTERA DWMMC: 0
+
+U-Boot 2013.01.01 (Oct 24 2013 - 17:40:22)
+
+CPU   : Altera SOCFPGA Platform
+BOARD : Altera SOCFPGA Cyclone V Board
+DRAM:  1 GiB
+MMC:   ALTERA DWMMC: 0
+In:    serial
+Out:   serial
+Err:   serial
+Net:   mii0
+Warning: failed to set MAC address
+
+Hit any key to stop autoboot:  0
+reading u-boot.scr
+349 bytes read in 5 ms (67.4 KiB/s)
+## Executing script at 02000000
+reading reproductor.rbf
+2903972 bytes read in 979 ms (2.8 MiB/s)
+reading zImage
+3809104 bytes read in 1284 ms (2.8 MiB/s)
+reading socfpga.dtb
+17119 bytes read in 13 ms (1.3 MiB/s)
+fpgaintf
+ffd08028: 00000000    ....
+fpga2sdram
+ffc25080: 00000000    ....
+axibridge
+ffd0501c: 00000000    ....
+## Flattened Device Tree blob at 00000100
+   Booting using the fdt blob at 0x00000100
+   Loading Device Tree to 03ff8000, end 03fff2de ... OK
+
+Starting kernel ...
+
+m25p80 spi2.0: unrecognized JEDEC id ffffff
+c_can_platform ffc00000.d_can: invalid resource
+dwmmc_socfpga ff704000.dwmmc0: data FIFO error (status=00000800)
+
+INIT: version 2.88 booting
+
+Sat Sep 28 04:37:00 UTC 2013
+
+INIT: Entering runlevel: 5
+
+catalogo /home/root/musica: 12 pistas validas, 0 descartadas
+[Detenido] pista 1/12: Anuel AA ft Fuerza Regida - SI ME MATAN A BALAZOS ( Visualizer - Anuel AA
+[arranque] reproductor listo a los 2.47 s de iniciado el kernel
+
+Poky 8.0 (Yocto Project 1.3 Reference Distro) 1.3
+ ttyS0
+
+socfpga login: [Reproduciendo] pista 1/12: Anuel AA ft Fuerza Regida - SI ME MATAN A BALAZOS ( Visualizer - Anuel AA
+
+Poky 8.0 (Yocto Project 1.3 Reference Distro) 1.3
+ ttyS0
+
+socfpga login: root
+login[118]: root login  on `ttyS0'
+
+root@socfpga:~# cat /proc/uptime; P=$(pidof reproductor); grep -E 'VmPeak|VmRSS    mHWM|
+v root@socfpga:~# cat /proc/uptime; P=$(pidof reproductor); grep -E 'VmPeak|VmHWM|
+v root@socfpga:~# cat /proc/uptime; P=$(pidof reproductor); grep -E 'VmPeak|VmHWM|
+VmRSS' /proc/$P/status; free; cat
+362.87 717.84
+VmPeak:	    2800 kB
+VmHWM:	     304 kB
+VmRSS:	     304 kB
+             total         used         free       shared      buffers
+Mem:       1031824        49068       982756            0         1660
+-/+ buffers:              47408       984416
+Swap:            0            0            0
+[Pausado] pista 1/12: Anuel AA ft Fuerza Regida - SI ME MATAN A BALAZOS ( Visualizer - Anuel AA
+[Reproduciendo] pista 1/12: Anuel AA ft Fuerza Regida - SI ME MATAN A BALAZOS ( Visualizer - Anuel AA
+[audio] pista 1: 329.0 s reproducidos, FIFO vacia 1, escrituras descartadas 0
+[Reproduciendo] pista 2/12: Anuel AA - Las Mas Bonitas Son P#tas (Video Oficial) - Anuel AA
+[audio] pista 2: 158.2 s reproducidos, FIFO vacia 1, escrituras descartadas 0
+[Reproduciendo] pista 3/12: De la Vida Como Pelicula Tragedia Comedia y Ficcion - Artista desconocido
+[audio] pista 3: 481.0 s reproducidos, FIFO vacia 1, escrituras descartadas 0
+[Reproduciendo] pista 4/12: @DorianAmpie - SANGRE FRIA 🩸🥶 - Dorian Ampie
+[audio] pista 4: 207.9 s reproducidos, FIFO vacia 1, escrituras descartadas 0
+[Reproduciendo] pista 5/12: Gimario - Galan Nunca Muere (Jeey Productions) - Artista desconocido
+[audio] pista 5: 161.1 s reproducidos, FIFO vacia 1, escrituras descartadas 0
+[Reproduciendo] pista 6/12: Lil Quil - Sr Oficial - Donovan Cabrera
+[audio] pista 6: 190.7 s reproducidos, FIFO vacia 1, escrituras descartadas 0
+[Reproduciendo] pista 7/12: Mike Wazowski cantando en Portugués I Leandro & Leonardo, Cont - Artista desconocido
+[audio] pista 7: 199.3 s reproducidos, FIFO vacia 1, escrituras descartadas 0
+[Reproduciendo] pista 8/12: Querer Querernos Versión Acústica - Artista desconocido
+[audio] pista 8: 238.6 s reproducidos, FIFO vacia 1, escrituras descartadas 0
+[Reproduciendo] pista 9/12: Tu Falta De Querer - Artista desconocido
+[audio] pista 9: 278.5 s reproducidos, FIFO vacia 1, escrituras descartadas 0
+[Reproduciendo] pista 10/12: WhatsApp Video 2026-11-27 at 10.54.06 PM - Artista desconocido
+[audio] pista 10: 31.7 s reproducidos, FIFO vacia 1, escrituras descartadas 0
+[Reproduciendo] pista 11/12: Willyrex Canta Paradise-Coldplay - Artista desconocido
+[audio] pista 11: 271.4 s reproducidos, FIFO vacia 1, escrituras descartadas 0
+[Reproduciendo] pista 12/12: Yasuri Yamileth videoclip [vazqx9SnWtw] - Artista desconocido
+[audio] pista 12: 103.0 s reproducidos, FIFO vacia 1, escrituras descartadas 0
+[Detenido] pista 1/12: Anuel AA ft Fuerza Regida - SI ME MATAN A BALAZOS ( Visualizer - Anuel AA
+
+U-Boot SPL 2013.01.01 (Nov 04 2013 - 19:51:38)
+BOARD : Altera SOCFPGA Cyclone V Board
+SDRAM: Initializing MMR registers
+SDRAM: Calibrating PHY
+SEQ.C: Preparing to start memory calibration
+SEQ.C: CALIBRATION PASSED
+ALTERA DWMMC: 0
+
+U-Boot 2013.01.01 (Oct 24 2013 - 17:40:22)
+
+CPU   : Altera SOCFPGA Platform
+BOARD : Altera SOCFPGA Cyclone V Board
+DRAM:  1 GiB
+MMC:   ALTERA DWMMC: 0
+In:    serial
+Out:   serial
+Err:   serial
+Net:   mii0
+Warning: failed to set MAC address
+
+Hit any key to stop autoboot:  0
+reading u-boot.scr
+349 bytes read in 6 ms (56.6 KiB/s)
+## Executing script at 02000000
+reading reproductor.rbf
+2903972 bytes read in 980 ms (2.8 MiB/s)
+reading zImage
+3809104 bytes read in 1285 ms (2.8 MiB/s)
+reading socfpga.dtb
+17119 bytes read in 13 ms (1.3 MiB/s)
+fpgaintf
+ffd08028: 00000000    ....
+fpga2sdram
+ffc25080: 00000000    ....
+axibridge
+ffd0501c: 00000000    ....
+## Flattened Device Tree blob at 00000100
+   Booting using the fdt blob at 0x00000100
+   Loading Device Tree to 03ff8000, end 03fff2de ... OK
+
+Starting kernel ...
+
+m25p80 spi2.0: unrecognized JEDEC id ffffff
+c_can_platform ffc00000.d_can: invalid resource
+dwmmc_socfpga ff704000.dwmmc0: data FIFO error (status=00000800)
+
+INIT: version 2.88 booting
+
+Sat Sep 28 04:37:00 UTC 2013
+
+INIT: Entering runlevel: 5
+
+catalogo /home/root/musica: 12 pistas validas, 0 descartadas
+[Detenido] pista 1/12: Anuel AA ft Fuerza Regida - SI ME MATAN A BALAZOS ( Visualizer - Anuel AA
+[arranque] reproductor listo a los 3.36 s de iniciado el kernel
+
+Poky 8.0 (Yocto Project 1.3 Reference Distro) 1.3
+ ttyS0
+
+socfpga login: [Reproduciendo] pista 1/12: Anuel AA ft Fuerza Regida - SI ME MATAN A BALAZOS ( Visualizer - Anuel AA
+[Pausado] pista 1/12: Anuel AA ft Fuerza Regida - SI ME MATAN A BALAZOS ( Visualizer - Anuel AA
+
+Poky 8.0 (Yocto Project 1.3 Reference Distro) 1.3
+ ttyS0
+
+socfpga login: root
+login[119]: root login  on `ttyS0'
+
+root@socfpga:~# cat /proc/uptime; P=$(o pidof reproductor  ); grep -WE  E 'VmPeak|VmHWM|
+VmREE  SS' /proc/$P/status; free; cat
+303.14 603.41
+VmPeak:	    2800 kB
+VmHWM:	     304 kB
+VmRSS:	     304 kB
+             total         used         free       shared      buffers
+Mem:       1031824        17572      1014252            0         6012
+-/+ buffers:              11560      1020264
+Swap:            0            0            0

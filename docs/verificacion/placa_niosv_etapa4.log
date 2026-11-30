@@ -1,0 +1,367 @@
+juart-terminal: connected to hardware target using JTAG UART on cable
+juart-terminal: "DE-SoC [2-2]", device 2, instance 0
+juart-terminal: (Use the IDE stop button or Ctrl-C to terminate)
+
+=== Reproductor: control Nios V ===
+KEY3 anterior | KEY2 stop | KEY1 reproducir/pausa: aplicado por el HPS en 0.436 ms
+
+[ReproducKEY1 reproducir/pausa: aplicado por el HPS en 1.393 ms
+
+[Pausado]KEY1 reproducir/pausa: aplicado por el HPS en 1.686 ms
+
+[Reproduc
+  Tiempo 00:01 KEY1 reproducir/pausa: aplicado por el HPS en 0.3KEY1 reproducir/pausa: aplicado por el HPS en 1.591 ms
+
+[Reproduc
+  Tiempo 00:02
+  Tiempo 00:03
+  Tiempo 00:04
+  Tiempo 00:05
+  Tiempo 00:06
+  Tiempo 00:07
+  Tiempo 00:08
+  Tiempo 00:09
+  Tiempo 00:10
+  Tiempo 00:11 KEY0 siguiente: aplicado por el HPS en 1.030 ms
+
+KEY0 siguiente: aplicado por el HPS en 1.369 ms
+
+[Reproduciendo] KEY0 siguiente: aplicado por el HPS en 0.396 ms
+
+[Reproduciendo] KEY0 siguiente: aplicado por el HPS en 1.446 ms
+
+[Reproduciendo] KEY0 siguiente: aplicado por el HPS en 0.348 ms
+
+[Reproduciendo]
+  Tiempo 00:01
+  Tiempo 00:02
+  Tiempo 00:03
+  Tiempo 00:04
+  Tiempo 00:05
+  Tiempo 00:06
+  Tiempo 00:07
+  Tiempo 00:08
+  Tiempo 00:09 KEY3 anterior: aplicado por el HPS en 0.645 ms
+
+  Tiempo 00:00
+[KEY3 anterior: aplicado por el HPS en 1.556 ms
+
+[Reproduciendo] PKEY3 anterior: aplicado por el HPS en 2.067 ms
+
+[Reproduciendo] PKEY3 anterior: aplicado por el HPS en 0.109 ms
+
+[Reproduciendo] P
+  Tiempo 00:01 KEY3 anterior: aplicado por el HPS en 13.868 ms
+
+  Tiempo 00:01
+  Tiempo 00:02
+  Tiempo 00:03
+  Tiempo 00:04
+  Tiempo 00:05
+  Tiempo 00:06
+  Tiempo 00:07 KEY2 stop: aplicado por el HPS en 1.042 ms
+
+[Detenido] Pista 1/12KEY2 stop: aplicado por el HPS en 2.062 ms
+
+[Detenido] Pista 1/12KEY2 stop: aplicado por el HPS en 0.755 ms
+
+[Detenido] Pista 1/12KEY2 stop: aplicado por el HPS en 0.284 ms
+
+[Detenido] Pista 1/12KEY2 stop: aplicado por el HPS en 1.417 ms
+
+[Detenido] Pista 1/12KEY1 reproducir/pausa: aplicado por el HPS en 0.819 ms
+
+[Reproduc
+  Tiempo 00:01
+  Tiempo 00:02
+  Tiempo 00:03
+  Tiempo 00:04
+  Tiempo 00:05
+  Tiempo 00:06
+  Tiempo 00:07
+  Tiempo 00:08
+  Tiempo 00:09
+  Tiempo 00:10
+  Tiempo 00:11
+  Tiempo 00:12
+  Tiempo 00:13
+  Tiempo 00:14
+  Tiempo 00:15
+[Reproduciendo] Pista 1/12
+  Titulo : Anuel AA ft Fuerza Regida
+  Tiempo 00:16
+  Tiempo 00:17
+  Tiempo 00:18
+  Tiempo 00:19
+[Reproduciendo] Pista 1/12
+  Titulo : Anuel AA ft Fuerza Regida
+  Tiempo 00:20
+  Tiempo 00:21
+  Tiempo 00:22
+  Tiempo 00:23
+  Tiempo 00:24
+  Tiempo 00:25
+  Tiempo 00:26
+  Tiempo 00:27
+  Tiempo 00:28
+  Tiempo 00:29
+  Tiempo 00:30
+  Tiempo 00:31
+  Tiempo 00:32
+  Tiempo 00:33
+  Tiempo 00:34
+  Tiempo 00:35
+  Tiempo 00:36
+  Tiempo 00:37
+  Tiempo 00:38
+  Tiempo 00:39
+  Tiempo 00:40
+[Reproduciendo] Pista 1/12
+  Titulo : Anuel AA ft Fuerza Regida
+  Tiempo 00:42
+  Tiempo 00:43
+  Tiempo 00:44
+  Tiempo 00:45
+  Tiempo 00:46
+[Reproduciendo] Pista 1/12
+  Titulo : Anuel AA ft Fuerza Regida
+  Tiempo 00:48
+  Tiempo 00:49
+  Tiempo 00:50
+  Tiempo 00:51
+  Tiempo 00:52
+  Tiempo 00:53
+  Tiempo 00:54
+[Reproduciendo] Pista 1/12
+  Titulo : Anuel AA ft Fuerza Regida
+  Tiempo 00:55
+  Tiempo 00:56
+[Reproduciendo] Pista 1/12
+  Titulo : Anuel AA ft Fuerza Regida
+  Tiempo 00:57
+  Tiempo 00:58
+  Tiempo 00:59
+[Reproduciendo] Pista 1/12
+  Titulo : Anuel AA ft Fuerza Regida
+  Tiempo 01:00
+[Reproduciendo] Pista 1/12
+  Titulo : Anuel AA ft Fuerza Regida
+  Tiempo 01:02
+  Tiempo 01:03
+  Tiempo 01:04
+  Tiempo 01:05
+[Reproduciendo] Pista 1/12
+  Titulo : Anuel AA ft Fuerza Regida
+  Tiempo 01:06
+[Reproduciendo] Pista 1/12
+  Titulo : Anuel AA ft Fuerza Regida
+  Tiempo 01:07
+  Tiempo 01:08
+  Tiempo 01:09
+  Tiempo 01:10
+  Tiempo 01:11
+  Tiempo 01:12
+  Tiempo 01:13
+  Tiempo 01:14
+  Tiempo 01:15
+  Tiempo 01:16
+  Tiempo 01:17
+  Tiempo 01:18
+  Tiempo 01:19
+  Tiempo 01:20
+  Tiempo 01:21
+  Tiempo 01:22
+  Tiempo 01:23
+  Tiempo 01:24
+  Tiempo 01:25
+  Tiempo 01:26
+  Tiempo 01:27
+  Tiempo 01:28
+  Tiempo 01:29
+  Tiempo 01:30
+  Tiempo 01:31
+  Tiempo 01:32
+  Tiempo 01:33
+  Tiempo 01:34
+  Tiempo 01:35
+  Tiempo 01:36
+  Tiempo 01:37
+  Tiempo 01:38
+  Tiempo 01:39
+  Tiempo 01:40
+  Tiempo 01:41
+  Tiempo 01:42
+  Tiempo 01:43
+  Tiempo 01:44
+  Tiempo 01:45
+  Tiempo 01:46
+  Tiempo 01:47
+  Tiempo 01:48
+  Tiempo 01:49
+  Tiempo 01:50
+  Tiempo 01:51
+  Tiempo 01:52
+  Tiempo 01:53
+  Tiempo 01:54
+  Tiempo 01:55
+  Tiempo 01:56
+  Tiempo 01:57
+  Tiempo 01:58
+  Tiempo 01:59
+  Tiempo 02:00
+  Tiempo 02:01
+  Tiempo 02:02
+  Tiempo 02:03
+  Tiempo 02:04
+  Tiempo 02:05
+  Tiempo 02:06
+  Tiempo 02:07
+  Tiempo 02:08
+  Tiempo 02:09
+  Tiempo 02:10
+  Tiempo 02:11
+  Tiempo 02:12
+  Tiempo 02:13
+  Tiempo 02:14
+  Tiempo 02:15
+  Tiempo 02:16
+  Tiempo 02:17
+  Tiempo 02:18
+  Tiempo 02:19
+  Tiempo 02:20
+  Tiempo 02:21
+  Tiempo 02:22
+  Tiempo 02:23
+  Tiempo 02:24
+  Tiempo 02:25
+  Tiempo 02:26
+  Tiempo 02:27
+  Tiempo 02:28
+  Tiempo 02:29
+  Tiempo 02:30
+  Tiempo 02:31
+  Tiempo 02:32
+  Tiempo 02:33
+  Tiempo 02:34
+  Tiempo 02:35
+  Tiempo 02:36
+  Tiempo 02:37
+  Tiempo 02:38
+  Tiempo 02:39
+  Tiempo 02:40
+  Tiempo 02:41
+  Tiempo 02:42
+  Tiempo 02:43
+  Tiempo 02:44
+  Tiempo 02:45
+  Tiempo 02:46
+  Tiempo 02:47
+  Tiempo 02:48
+  Tiempo 02:49
+  Tiempo 02:50
+  Tiempo 02:51
+  Tiempo 02:52
+  Tiempo 02:53
+  Tiempo 02:54
+  Tiempo 02:55
+  Tiempo 02:56
+  Tiempo 02:57
+  Tiempo 02:58
+  Tiempo 02:59
+  Tiempo 03:00
+  Tiempo 03:01
+  Tiempo 03:02
+  Tiempo 03:03
+  Tiempo 03:04
+  Tiempo 03:05
+  Tiempo 03:06
+  Tiempo 03:07
+  Tiempo 03:08
+  Tiempo 03:09
+  Tiempo 03:10
+  Tiempo 03:11
+  Tiempo 03:12
+  Tiempo 03:13
+  Tiempo 03:14
+  Tiempo 03:15
+  Tiempo 03:16
+  Tiempo 03:17
+  Tiempo 03:18
+  Tiempo 03:19
+  Tiempo 03:20
+  Tiempo 03:21
+  Tiempo 03:22
+  Tiempo 03:23
+  Tiempo 03:24
+  Tiempo 03:25
+  Tiempo 03:26
+  Tiempo 03:27
+  Tiempo 03:28
+  Tiempo 03:29
+  Tiempo 03:30
+  Tiempo 03:31
+  Tiempo 03:32
+  Tiempo 03:33
+  Tiempo 03:34
+  Tiempo 03:35
+  Tiempo 03:36
+  Tiempo 03:37
+  Tiempo 03:38
+  Tiempo 03:39
+  Tiempo 03:40
+  Tiempo 03:41
+  Tiempo 03:42
+  Tiempo 03:43
+  Tiempo 03:44
+  Tiempo 03:45
+  Tiempo 03:46
+  Tiempo 03:47
+  Tiempo 03:48
+  Tiempo 03:49
+  Tiempo 03:50
+  Tiempo 03:51
+  Tiempo 03:52
+  Tiempo 03:53
+  Tiempo 03:54
+  Tiempo 03:55
+  Tiempo 03:56
+  Tiempo 03:57
+  Tiempo 03:58
+  Tiempo 03:59
+  Tiempo 04:00
+  Tiempo 04:01
+  Tiempo 04:02
+  Tiempo 04:03
+  Tiempo 04:04
+  Tiempo 04:05
+  Tiempo 04:06
+  Tiempo 04:07
+  Tiempo 04:08
+  Tiempo 04:09
+  Tiempo 04:10
+  Tiempo 04:11
+  Tiempo 04:12
+  Tiempo 04:13
+  Tiempo 04:14
+  Tiempo 04:15
+  Tiempo 04:16
+  Tiempo 04:17
+  Tiempo 04:18
+  Tiempo 04:19
+  Tiempo 04:20
+  Tiempo 04:21
+  Tiempo 04:22
+  Tiempo 04:23
+  Tiempo 04:24
+  Tiempo 04:25
+  Tiempo 04:26
+  Tiempo 04:27
+  Tiempo 04:28
+  Tiempo 04:29
+  Tiempo 04:30
+  Tiempo 04:31
+  Tiempo 04:32
+  Tiempo 04:33
+  Tiempo 04:34
+  Tiempo 04:35
+  Tiempo 04:36
