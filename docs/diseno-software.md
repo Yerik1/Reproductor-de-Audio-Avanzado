@@ -1,6 +1,6 @@
 # Diseño de software
 
-**Issue:** DOC-01 (base), UI-02, UI-03, UI-04, ARC-04 · Contrato de hardware: [mapa-registros.md](mapa-registros.md) · Arquitectura: [arquitectura.md](arquitectura.md)
+**Issue:** DOC-01, UI-02, UI-03, UI-04, ARC-04 · Requisitos y cumplimiento: [requisitos.md](requisitos.md) · Contrato de hardware: [mapa-registros.md](mapa-registros.md) · Arquitectura: [arquitectura.md](arquitectura.md)
 
 ## Programas
 
@@ -22,6 +22,81 @@
 | `texto` | Convierte título, artista y álbum (UTF-8 o Latin-1) a ASCII antes de publicarlos en el buzón, porque la fuente de la pantalla solo tiene ASCII | 8 verificaciones: acentos, ñ, comillas y guiones tipográficos, emoji, controles, truncado |
 
 `player` no accede al hardware directamente: recibe una interfaz `audio_out_t` (espacio en la FIFO, FIFO vacía, escribir, `CTRL`, `TRACK`). En la placa la implementa `main_hps.c` con punteros a la ventana del puente LW obtenida con `mmap` de `/dev/mem`; en las pruebas, un modelo que consume 48 muestras por milisegundo.
+
+## Bibliotecas
+
+| Programa | Bibliotecas | Motivo |
+|---|---|---|
+| `reproductor` | Biblioteca estándar de C (glibc de `arm-linux-gnueabihf`, enlazada estática) y llamadas POSIX (`open`, `mmap`, `nanosleep`, `opendir`) | El binario no depende de las bibliotecas de la imagen de Terasic (kernel 3.12, Yocto 1.3) |
+| `control` | `stdint`, `stdarg` y el BSP HAL generado por `niosv-bsp`, del que solo se llama `alt_ic_isr_register` | Instrucción del profesor: HAL solo para interrupciones |
+| Pruebas en PC | Biblioteca estándar de C | `sw/tests/test_main.c` enlaza los mismos módulos del HPS y `ui.c` del Nios V |
+
+## API de los módulos
+
+Todos los módulos del HPS son C11 sin estado global (salvo `main_hps.c`) y se prueban en la PC con `make test`.
+
+**`wav.h`: lectura de WAV**
+
+| Función | Descripción |
+|---|---|
+| `int wav_parse(FILE *f, wav_info_t *info)` | Recorre los chunks RIFF, valida `fmt` (PCM 16 bits, 1–2 canales, 8–48 kHz), ubica `data` y extrae `INAM`, `IART`, `IPRD`; 0 o un código de error |
+| `int wav_probe(const char *path, wav_info_t *info)` | Abre el archivo y llama a `wav_parse` |
+| `const char *wav_strerror(int code)` | Texto del código de error, usado al descartar archivos del catálogo |
+
+**`catalog.h`: lista de reproducción**
+
+| Función | Descripción |
+|---|---|
+| `int catalog_load(catalog_t *c, const char *dir)` | Carga hasta 64 WAV válidos en orden lexicográfico, omite ocultos, cuenta los inválidos en `rejected` y completa título, artista y álbum ausentes; retorna la cantidad o −1 |
+
+**`resampler.h`: conversión a 48 kHz**
+
+| Función | Descripción |
+|---|---|
+| `void rs_init(resampler_t *r, uint32_t rate_in, uint32_t rate_out, uint16_t channels)` | Paso `rate_in / rate_out` en Q32.32 y estado inicial |
+| `size_t rs_process(resampler_t *r, const int16_t *in, size_t in_frames, size_t *in_used, uint32_t *out, size_t out_max)` | Interpolación lineal por bloques; conserva la fase entre llamadas; produce palabras con el formato de `DATA` |
+| `uint32_t rs_pack(int16_t l, int16_t r)` | Empaqueta izquierda en `[31:16]` y derecha en `[15:0]` |
+
+**`player.h`: máquina de estados**
+
+| Función | Descripción |
+|---|---|
+| `void player_init(player_t *p, const catalog_t *cat, const audio_out_t *out)` | Estado Detenido en la pista 1; vacía `audio_proc` |
+| `void player_command(player_t *p, uint32_t cmd)` | Aplica `PLAY_PAUSE`, `STOP`, `NEXT` o `PREV` según la máquina de estados |
+| `void player_poll(player_t *p)` | Llena la FIFO según `FIFO_SPACE`; al terminar la pista espera a que la FIFO se vacíe y avanza |
+| `void player_status(const player_t *p, mbx_status_t *s)` | Estado, pista, total, metadatos y duración para el buzón |
+| `void player_close(player_t *p)` | Cierra el archivo abierto |
+
+**`mailbox.h`: buzón HPS ↔ Nios V**
+
+| Función | Lado | Descripción |
+|---|---|---|
+| `void mbx_hps_init(volatile mailbox_t *m, uint32_t flags)` | HPS | Vacía la cola, publica `flags` y escribe `MBX1` |
+| `int mbx_pop_cmd(volatile mailbox_t *m, uint32_t *cmd)` | HPS | Retira un comando; 0 si la cola está vacía |
+| `void mbx_publish(volatile mailbox_t *m, const mbx_status_t *s)` | HPS | Escribe el estado con `seq` impar durante la escritura |
+| `int mbx_ready(const volatile mailbox_t *m)` | Nios V | El HPS escribió `MBX1` |
+| `int mbx_push_cmd(volatile mailbox_t *m, uint32_t cmd)` | Nios V | Encola un comando; 0 si la cola está llena |
+| `int mbx_read_status(const volatile mailbox_t *m, mbx_status_t *s, uint32_t *seq)` | Nios V | Copia el estado solo si `seq` es par y no cambió durante la copia |
+| `const char *mbx_state_name(uint32_t state)` | Ambos | `Detenido`, `Reproduciendo` o `Pausado` |
+
+**`texto.h`**
+
+| Función | Descripción |
+|---|---|
+| `void texto_ascii(char *dst, const char *src, size_t n)` | UTF-8 o Latin-1 a ASCII imprimible: letras acentuadas a su letra base, signos tipográficos a su equivalente y el resto a `?` |
+
+**Nios V (`sw/niosv/control/`)**
+
+| Función | Archivo | Descripción |
+|---|---|---|
+| `uint32_t oled_init(void)` | `oled.h` | Detecta el SSD1306 en `0x3C` o `0x3D`, lo configura y lo borra; retorna la dirección o 0 |
+| `int oled_page(uint32_t page, const uint8_t data[128])` | `oled.h` | Envía una página de 8 filas por I2C; 0 si la pantalla respondió |
+| `void ui_render(uint8_t fb[8][128], const ui_view_t *v)` | `ui.h` | Dibuja estado, pista, metadatos, tiempo, barra, filtro y volumen en el framebuffer, sin acceder al hardware |
+| `uint32_t ui_scroll_offset(uint32_t len, uint32_t step)` | `ui.h` | Desplazamiento de un texto largo en el paso `step` |
+| `void con_printf(const char *fmt, ...)` | `consola.h` | Escribe en la JTAG UART por sus registros; descarta la salida si no hay host |
+| `REG(base, off)`, `MTIME_LO` | `hw.h` | Acceso a registros con punteros a las bases de `system.h` y lectura de `mtime` |
+
+El contrato con `audio_proc` (offsets, bits de `CTRL` y `STATUS`, `AP_FS_HZ`) está en `sw/src/audio_proc_regs.h`, compartido por ambos procesadores.
 
 ## Máquina de estados (PLAY-01)
 
@@ -141,5 +216,9 @@ La curva cuadrática da más resolución en volúmenes bajos, donde el oído dis
 
 ## Restricciones del profesor
 
-- HAL solo para interrupciones: `alt_ic_isr_register` en el Nios V; ningún otro `alt_*`. La consola y la pantalla escriben directamente en los registros de la JTAG UART y del PIO.
-- Acceso a periféricos con punteros a las bases de `system.h`, sin `IOWR`/`IORD`.
+**Instrucción sobre HAL:** la única función del HAL que se permite es la de registro de interrupciones. El resto del acceso al hardware es con punteros directos.
+
+- **Nios V:** usa `alt_ic_isr_register` para la ISR de los botones (`sw/niosv/control/main.c` y `sw/niosv/bringup/main.c`) y ninguna otra función `alt_*`. La consola y la pantalla escriben directamente en los registros de la JTAG UART y del PIO.
+- **Periféricos:** se accede con punteros a las bases de `system.h` (`hw.h`), sin `IOWR`/`IORD`.
+- **Verificación:** `grep -rn 'alt_\|IOWR\|IORD' sw/niosv` solo encuentra el `#include "sys/alt_irq.h"` y las dos llamadas a `alt_ic_isr_register`.
+- **HPS:** accede a `audio_proc` y al buzón con `mmap` de `/dev/mem` sobre el puente LW, sin controladores ni bibliotecas de Altera.

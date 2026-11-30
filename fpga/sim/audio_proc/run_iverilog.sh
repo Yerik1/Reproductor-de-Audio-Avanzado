@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Simulacion de audio_proc con Icarus Verilog. Uso: ./run_iverilog.sh [--vcd]
+# Simulacion de audio_proc con Icarus Verilog. Uso: bash run_iverilog.sh [--vcd]
 set -euo pipefail
 cd "$(dirname "$0")"
 IP=../../ip/audio_proc

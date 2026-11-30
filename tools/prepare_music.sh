@@ -2,7 +2,7 @@
 # Convierte canciones (mp3, flac, m4a, ogg, wav) a WAV PCM 16 bits conservando titulo, artista
 # y album como LIST/INFO; si el archivo no trae titulo se usa su nombre. Los archivos se numeran
 # en orden alfabetico a continuacion de los que ya existan en la salida.
-# Uso: tools/prepare_music.sh <dir_entrada> <dir_salida> [frecuencia_Hz] [canales]
+# Uso: bash tools/prepare_music.sh <dir_entrada> <dir_salida> [frecuencia_Hz] [canales]
 set -euo pipefail
 IN=${1:?dir_entrada}
 OUT=${2:?dir_salida}

@@ -38,7 +38,7 @@ Como control del propio testbench, eliminar el término de redondeo del acumulad
 
 ```bash
 cd fpga/sim/audio_proc
-./run_iverilog.sh                 # Icarus Verilog
+bash run_iverilog.sh              # Icarus Verilog
 vsim -c -do run_questa.do         # Questa / ModelSim
 python3 ../../../tools/check_sim.py
 ```
