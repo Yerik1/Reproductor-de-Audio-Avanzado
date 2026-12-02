@@ -27,7 +27,13 @@ Proyecto II de CE-1113 Sistemas Empotrados, Instituto Tecnológico de Costa Rica
 
 ## Demostración en placa
 
-**Video demostrativo** (arranque autónomo desde la microSD, controles por botones, cambio de filtros con SW1..SW0 y volumen con el potenciómetro): [▶ Ver `docs/img/Demo.mp4`](docs/img/Demo.mp4)
+**Video demostrativo** (arranque autónomo desde la microSD, controles por botones, cambio de filtros con SW1..SW0 y volumen con el potenciómetro): 
+
+
+
+https://github.com/user-attachments/assets/c68a2828-2f2d-473b-80ec-fa19c1e70328
+
+
 
 <video src="docs/img/Demo.mp4" controls width="640">
   Tu visor no reproduce video incrustado: <a href="docs/img/Demo.mp4">abrir Demo.mp4</a>.
