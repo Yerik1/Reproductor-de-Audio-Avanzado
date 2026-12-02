@@ -86,4 +86,4 @@ Estado: ✔ cumple, ✖ no cumple, ◐ parcial o pendiente.
 | D-04 | Análisis de recursos y consumo | ✔ | [recursos-potencia.md](recursos-potencia.md) |
 | D-05 | Herramientas de ingeniería | ✔ | [herramientas.md](herramientas.md) |
 | D-06 | Flujo Git (Conventional Commits, ramas, issues) | ✔ | [CONTRIBUTING.md](CONTRIBUTING.md), issues y PR del repositorio |
-| D-07 | README con instalación, compilación, uso, diagramas, interfaz del módulo, mapas de memoria, evidencia de filtros, resultados, capturas y videos | ◐ Falta enlazar el video de la demostración | [README.md](../README.md) |
+| D-07 | README con instalación, compilación, uso, diagramas, interfaz del módulo, mapas de memoria, evidencia de filtros, resultados, capturas y videos | ✔ | [README.md](../README.md), [Demo.mp4](img/Demo.mp4) |

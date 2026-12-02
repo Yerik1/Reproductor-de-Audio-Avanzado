@@ -5,6 +5,7 @@
 \usepackage[spanish,es-tabla,es-nodecimaldot,es-noshorthands]{babel}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
+\usepackage[caption=false,font=footnotesize]{subfig}
 \usepackage{booktabs}
 \usepackage{multirow}
 \usepackage{tabularx}
@@ -607,6 +608,17 @@ En PC (\texttt{make -C sw test}), los siete módulos desacoplados del hardware a
     \item \textbf{Latencia de controles (Tabla~\ref{tab:latencia}):} Sobre \num{20} pulsaciones medidas por diferencia de \texttt{mtime} (ISR $\to$ HPS consumiendo el comando del buzón), el máximo fue \SI{13.868}{ms} y el promedio \SI{1.716}{ms} ($< \SI{200}{ms}$), con \num{21} acciones exactas en \num{21} pulsaciones (cero rebotes).
     \item \textbf{Estabilidad prolongada y memoria:} La lista completa de \num{12} pistas (\num{8} a \SI{44.1}{kHz}, \num{2} a \SI{16}{kHz}, \num{2} a \SI{8}{kHz}) sonó continuamente durante \SI{2650.4}{s} (\SI{44}{min} \SI{10}{s}) con \num{0} vaciados de FIFO dentro de una pista, \num{0} escrituras descartadas y \num{0} vaciados en \num{10} cambios manuales de pista. El tamaño virtual del reproductor permaneció constante en \SI{2800}{kB} (\texttt{VmRSS} \SI{304}{kB}) en \num{84} muestras de \texttt{top}, la memoria del sistema sin caché se mantuvo en \SI{7.8}{}--\SI{8.3}{MB} y el uso de CPU ARM fue de \SI{0}{}--\SI{2}{\percent}.
 \end{itemize}
+
+La Fig.~\ref{fig:placa} muestra el prototipo final operando de forma autónoma sobre la DE1-SoC: la pantalla OLED presenta el estado y los metadatos de la pista, mientras \texttt{audio\_proc} mantiene en los displays de 7 segmentos el número de pista y el tiempo transcurrido sincronizado con la reproducción. El video de la demostración funcional (\texttt{docs/img/Demo.mp4}) está en el repositorio del proyecto\footnote{\url{https://github.com/Yerik1/Reproductor-de-Audio-Avanzado}}.
+
+\begin{figure*}[!t]
+\centering
+\subfloat[Sistema completo: OLED en GPIO~0, potenciómetro en el \emph{header} ADC y amplificador con parlante en LINE OUT.\label{fig:placa_sistema}]{\includegraphics[width=0.20\textwidth]{../img/placa_sistema_completo.jpg}}\hfill
+\subfloat[Pantalla OLED SSD1306 (I2C): estado, pista, título, artista y álbum.\label{fig:placa_oled}]{\includegraphics[width=0.20\textwidth]{../img/placa_oled.jpg}}\hfill
+\subfloat[Pista \texttt{05} en \texttt{HEX5..4} y tiempo \texttt{02:35} en \texttt{HEX3..0} generados por \texttt{audio\_proc}.\label{fig:placa_7seg}]{\includegraphics[width=0.20\textwidth]{../img/placa_7seg_tiempo.jpg}}
+\caption{Reproductor de audio funcionando en la tarjeta DE1-SoC tras el arranque autónomo desde la microSD.}
+\label{fig:placa}
+\end{figure*}
 
 \begin{table}[!t]
 \centering
